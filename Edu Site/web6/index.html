@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduNova Coaching Classes</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══ PRELOADER ══ -->
+<div id="preloader"><div class="loader-ring"></div></div>
+
+<!-- ══ ANIMATED BACKGROUND ══ -->
+<div class="bg-anim"></div>
+<canvas id="particles"></canvas>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar navbar-expand-lg" id="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="#">⚡ EduNova</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list fs-2" style="color:#a78bfa;"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-enroll ms-2">Enroll Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="hero-badge"><span class="dot"></span> #1 Coaching in the Region</div>
+        <h1>Shape Your Future With <span>Expert Coaching</span></h1>
+        <p>Unlock your potential with world-class faculty, innovative study materials, and a proven track record of producing toppers. Your dream career starts here.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="#courses" class="btn-primary-glow">Explore Courses <i class="bi bi-arrow-right ms-1"></i></a>
+          <a href="#about" class="btn-outline-glow">Learn More</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><h3>5000+</h3><p>Students Enrolled</p></div>
+          <div class="stat-item"><h3>98%</h3><p>Success Rate</p></div>
+          <div class="stat-item"><h3>150+</h3><p>Top Selections</p></div>
+          <div class="stat-item"><h3>15+</h3><p>Years Experience</p></div>
+        </div>
+      </div>
+      <div class="col-lg-6 d-flex justify-content-center">
+        <div class="hero-orb-wrap">
+          <div class="hero-orb">
+            <div class="hero-orb-inner"><i class="bi bi-mortarboard-fill"></i></div>
+            <div class="floating-card fc1">
+              <div class="fc-icon green"><i class="bi bi-trophy-fill"></i></div>
+              <div><h6>AIR 1</h6><p>JEE Advanced</p></div>
+            </div>
+            <div class="floating-card fc2">
+              <div class="fc-icon blue"><i class="bi bi-people-fill"></i></div>
+              <div><h6>5000+</h6><p>Students</p></div>
+            </div>
+            <div class="floating-card fc3">
+              <div class="fc-icon amber"><i class="bi bi-star-fill"></i></div>
+              <div><h6>4.9 Rating</h6><p>Google Reviews</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glowing-divider"></div>
+
+<!-- ══ COUNTER STRIP ══ -->
+<div class="counter-strip">
+  <div class="container">
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3 counter-item"><h2 class="counter" data-target="5000">0</h2><p>Students Trained</p></div>
+      <div class="col-6 col-md-3 counter-item"><h2 class="counter" data-target="150">0</h2><p>IIT / NIT Selections</p></div>
+      <div class="col-6 col-md-3 counter-item"><h2 class="counter" data-target="98">0</h2><p>% Result Rate</p></div>
+      <div class="col-6 col-md-3 counter-item"><h2 class="counter" data-target="45">0</h2><p>Expert Faculties</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="glowing-divider"></div>
+
+<!-- ══ COURSES ══ -->
+<section id="courses" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge">📚 Our Programs</span>
+      <h2 class="section-title">Courses We <span>Offer</span></h2>
+      <p class="section-sub mx-auto">From foundation to advanced levels — choose the right program aligned with your academic goals.</p>
+    </div>
+    <div class="row g-4">
+
+      <div class="col-lg-4 col-md-6">
+        <div class="glass-card p-4 h-100">
+          <div class="course-icon ci-purple"><i class="bi bi-calculator-fill"></i></div>
+          <span class="course-badge cb-popular">🔥 Most Popular</span>
+          <h5>JEE Main &amp; Advanced</h5>
+          <p class="card-text">Comprehensive Physics, Chemistry &amp; Maths coverage with PYQ analysis and full mock tests.</p>
+          <div class="course-meta">
+            <span><i class="bi bi-clock"></i> 2 Years</span>
+            <span><i class="bi bi-people"></i> 120 Seats</span>
+            <span><i class="bi bi-bar-chart"></i> Advanced</span>
+          </div>
+          <a href="#contact" class="btn-course">Enroll Now <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="glass-card p-4 h-100">
+          <div class="course-icon ci-cyan"><i class="bi bi-heart-pulse-fill"></i></div>
+          <span class="course-badge cb-popular">🔥 Most Popular</span>
+          <h5>NEET UG Preparation</h5>
+          <p class="card-text">Biology, Physics &amp; Chemistry designed by MBBS toppers and experienced medical educators.</p>
+          <div class="course-meta">
+            <span><i class="bi bi-clock"></i> 2 Years</span>
+            <span><i class="bi bi-people"></i> 100 Seats</span>
+            <span><i class="bi bi-bar-chart"></i> Advanced</span>
+          </div>
+          <a href="#contact" class="btn-course">Enroll Now <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="glass-card p-4 h-100">
+          <div class="course-icon ci-amber"><i class="bi bi-book-fill"></i></div>
+          <span class="course-badge cb-new">✨ New Batch</span>
+          <h5>Foundation (Class 8–10)</h5>
+          <p class="card-text">Build a rock-solid Science &amp; Maths base to prepare early for competitive examinations.</p>
+          <div class="course-meta">
+            <span><i class="bi bi-clock"></i> 1 Year</span>
+            <span><i class="bi bi-people"></i> 80 Seats</span>
+            <span><i class="bi bi-bar-chart"></i> Beginner</span>
+          </div>
+          <a href="#contact" class="btn-course">Enroll Now <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="glass-card p-4 h-100">
+          <div class="course-icon ci-green"><i class="bi bi-patch-check-fill"></i></div>
+          <span class="course-badge cb-trending">📈 Trending</span>
+          <h5>Board Exam Mastery</h5>
+          <p class="card-text">Targeted Class 10 &amp; 12 board preparation ensuring 90%+ scores across all subjects.</p>
+          <div class="course-meta">
+            <span><i class="bi bi-clock"></i> 1 Year</span>
+            <span><i class="bi bi-people"></i> 150 Seats</span>
+            <span><i class="bi bi-bar-chart"></i> Intermediate</span>
+          </div>
+          <a href="#contact" class="btn-course">Enroll Now <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="glass-card p-4 h-100">
+          <div class="course-icon ci-pink"><i class="bi bi-lightning-charge-fill"></i></div>
+          <span class="course-badge cb-new">✨ New Batch</span>
+          <h5>MHT-CET Crash Course</h5>
+          <p class="card-text">Intensive 3-month crash course with daily tests, revision sessions &amp; doubt workshops.</p>
+          <div class="course-meta">
+            <span><i class="bi bi-clock"></i> 3 Months</span>
+            <span><i class="bi bi-people"></i> 60 Seats</span>
+            <span><i class="bi bi-bar-chart"></i> Intermediate</span>
+          </div>
+          <a href="#contact" class="btn-course">Enroll Now <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="glass-card p-4 h-100">
+          <div class="course-icon ci-red"><i class="bi bi-globe2"></i></div>
+          <span class="course-badge cb-trending">📈 Trending</span>
+          <h5>Olympiad Training</h5>
+          <p class="card-text">NSO, IMO, KVPY &amp; national Olympiad prep with advanced problem-solving techniques.</p>
+          <div class="course-meta">
+            <span><i class="bi bi-clock"></i> 6 Months</span>
+            <span><i class="bi bi-people"></i> 40 Seats</span>
+            <span><i class="bi bi-bar-chart"></i> Advanced</span>
+          </div>
+          <a href="#contact" class="btn-course">Enroll Now <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="glowing-divider"></div>
+
+<!-- ══ WHY CHOOSE US ══ -->
+<section class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge">⚡ Why Choose Us</span>
+      <h2 class="section-title">What Makes <span>EduNova</span> Different</h2>
+      <p class="section-sub mx-auto">Cutting-edge teaching methodology combined with personalized attention for unmatched results.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="glass-card p-4 h-100">
+          <div class="feature-icon"><i class="bi bi-person-workspace fi-cyan"></i></div>
+          <h5>IIT Alumni Faculty</h5>
+          <p class="card-text">All teachers are IIT/NIT graduates with 10+ years of teaching and proven results.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="glass-card p-4 h-100">
+          <div class="feature-icon"><i class="bi bi-laptop-fill fi-purple"></i></div>
+          <h5>Hybrid Learning</h5>
+          <p class="card-text">Online + Offline model with live classes, recorded lectures and doubt sessions.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="glass-card p-4 h-100">
+          <div class="feature-icon"><i class="bi bi-clipboard-data-fill fi-amber"></i></div>
+          <h5>Weekly Mock Tests</h5>
+          <p class="card-text">Regular assessments, chapter quizzes and AI-driven performance analytics.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="glass-card p-4 h-100">
+          <div class="feature-icon"><i class="bi bi-chat-dots-fill fi-green"></i></div>
+          <h5>24/7 Doubt Support</h5>
+          <p class="card-text">Get doubts resolved anytime via WhatsApp, app or scheduled one-on-one sessions.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="glass-card p-4 h-100">
+          <div class="feature-icon"><i class="bi bi-award-fill fi-pink"></i></div>
+          <h5>Scholarship Programs</h5>
+          <p class="card-text">Merit-based scholarships up to 100% fee waiver for deserving students.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="glass-card p-4 h-100">
+          <div class="feature-icon"><i class="bi bi-graph-up-arrow fi-amber"></i></div>
+          <h5>Parent Dashboard</h5>
+          <p class="card-text">Real-time progress reports and monthly parent-teacher meetings for full transparency.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glowing-divider"></div>
+
+<!-- ══ STAR SCHOLARS ══ -->
+<section class="section-pad scholars-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge">🏆 Hall of Fame</span>
+      <h2 class="section-title">Our <span>Star Scholars</span></h2>
+      <p class="section-sub mx-auto">Proud of our toppers who cracked the toughest competitive exams and secured seats at India's finest institutions.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6">
+        <div class="glass-card scholar-card h-100">
+          <div class="scholar-avatar" style="background:linear-gradient(135deg,#7c3aed,#06b6d4);">A</div>
+          <h5>Arjun Sharma</h5>
+          <p class="scholar-rank">AIR 12 — JEE Advanced</p>
+          <p class="scholar-college">IIT Bombay · CS Engg.</p>
+          <span class="score-badge">Score: 312/360</span>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="glass-card scholar-card h-100">
+          <div class="scholar-avatar" style="background:linear-gradient(135deg,#06b6d4,#22c55e);">P</div>
+          <h5>Priya Desai</h5>
+          <p class="scholar-rank">AIR 5 — NEET UG</p>
+          <p class="scholar-college">AIIMS Delhi · MBBS</p>
+          <span class="score-badge">Score: 715/720</span>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="glass-card scholar-card h-100">
+          <div class="scholar-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">R</div>
+          <h5>Rahul Patil</h5>
+          <p class="scholar-rank">AIR 34 — JEE Advanced</p>
+          <p class="scholar-college">IIT Delhi · Mechanical</p>
+          <span class="score-badge">Score: 298/360</span>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="glass-card scholar-card h-100">
+          <div class="scholar-avatar" style="background:linear-gradient(135deg,#ec4899,#7c3aed);">S</div>
+          <h5>Sneha Joshi</h5>
+          <p class="scholar-rank">AIR 8 — NEET UG</p>
+          <p class="scholar-college">AIIMS Pune · MBBS</p>
+          <span class="score-badge">Score: 710/720</span>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="glass-card scholar-card h-100">
+          <div class="scholar-avatar" style="background:linear-gradient(135deg,#06b6d4,#7c3aed);">V</div>
+          <h5>Vivek Kumar</h5>
+          <p class="scholar-rank">AIR 89 — JEE Main</p>
+          <p class="scholar-college">NIT Trichy · ECE</p>
+          <span class="score-badge">Score: 99.4%ile</span>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="glass-card scholar-card h-100">
+          <div class="scholar-avatar" style="background:linear-gradient(135deg,#22c55e,#06b6d4);">N</div>
+          <h5>Nisha Rao</h5>
+          <p class="scholar-rank">State Rank 2 — MHT-CET</p>
+          <p class="scholar-college">COEP Pune · CS</p>
+          <span class="score-badge">Score: 99.9%ile</span>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="glass-card scholar-card h-100">
+          <div class="scholar-avatar" style="background:linear-gradient(135deg,#f59e0b,#22c55e);">K</div>
+          <h5>Karan Mehta</h5>
+          <p class="scholar-rank">Gold — NSO Olympiad</p>
+          <p class="scholar-college">BITS Pilani · Physics</p>
+          <span class="score-badge">National Gold 2024</span>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="glass-card scholar-card h-100">
+          <div class="scholar-avatar" style="background:linear-gradient(135deg,#ef4444,#f59e0b);">A</div>
+          <h5>Ananya Singh</h5>
+          <p class="scholar-rank">AIR 21 — NEET UG</p>
+          <p class="scholar-college">JIPMER Puducherry</p>
+          <span class="score-badge">Score: 705/720</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glowing-divider"></div>
+
+<!-- ══ REVIEWS ══ -->
+<section class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge">⭐ Student Stories</span>
+      <h2 class="section-title">What Our <span>Students Say</span></h2>
+      <p class="section-sub mx-auto">Real stories from real students who transformed their future with EduNova's guidance.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="glass-card review-card h-100">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"EduNova completely changed my approach to JEE prep. The faculty is incredibly supportive and the study material is the best I've ever used. Cracked JEE Advanced with AIR 12!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" style="background:linear-gradient(135deg,#7c3aed,#06b6d4);">A</div>
+            <div><h6>Arjun Sharma</h6><p>JEE Advanced — AIR 12, IIT Bombay</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="glass-card review-card h-100">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"The NEET program is exceptional. Weekly mock tests and constant feedback kept me on track. The 24/7 doubt support is a lifesaver during exam season!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" style="background:linear-gradient(135deg,#06b6d4,#22c55e);">P</div>
+            <div><h6>Priya Desai</h6><p>NEET UG — AIR 5, AIIMS Delhi</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="glass-card review-card h-100">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"I joined Foundation in Class 8. By Class 12, the strong base made JEE prep much easier. Best investment my parents made for my career!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">R</div>
+            <div><h6>Rahul Patil</h6><p>Foundation → JEE, IIT Delhi</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="glass-card review-card h-100">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"The scholarship gave me 75% fee waiver. Without EduNova's financial support and excellent teaching, making it to AIIMS would have been impossible."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" style="background:linear-gradient(135deg,#ec4899,#7c3aed);">S</div>
+            <div><h6>Sneha Joshi</h6><p>NEET Scholar — AIIMS Pune</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="glass-card review-card h-100">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Online classes are as good as physical ones. Live interaction and notes sharing are top-notch. Studied from home and cracked MHT-CET with 99.9 percentile!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" style="background:linear-gradient(135deg,#22c55e,#06b6d4);">N</div>
+            <div><h6>Nisha Rao</h6><p>MHT-CET — 99.9 Percentile</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="glass-card review-card h-100">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"As a parent, EduNova's regular PTMs and progress reports kept me fully informed. I could see my son's improvement month by month. Highly recommended!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" style="background:linear-gradient(135deg,#7c3aed,#f59e0b);">M</div>
+            <div><h6>Mr. Suresh Mehta</h6><p>Parent of Karan Mehta</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rating Summary -->
+    <div class="row mt-5 g-4 justify-content-center">
+      <div class="col-md-3 text-center">
+        <div class="glass-card p-4">
+          <h2 class="rating-big">4.9</h2>
+          <div class="stars fs-5 my-2">★★★★½</div>
+          <p class="text-muted-sm">Overall Rating</p>
+          <p class="text-muted-sm">Based on 1,200+ reviews</p>
+        </div>
+      </div>
+      <div class="col-md-5">
+        <div class="glass-card p-4">
+          <div class="rating-row"><span class="rr-label">5 stars</span><div class="rr-bar-wrap"><div class="rr-bar" style="width:85%;"></div></div><span class="rr-pct">85%</span></div>
+          <div class="rating-row"><span class="rr-label">4 stars</span><div class="rr-bar-wrap"><div class="rr-bar" style="width:10%;"></div></div><span class="rr-pct">10%</span></div>
+          <div class="rating-row"><span class="rr-label">3 stars</span><div class="rr-bar-wrap"><div class="rr-bar rr-amber" style="width:3%;"></div></div><span class="rr-pct">3%</span></div>
+          <div class="rating-row"><span class="rr-label">2 stars</span><div class="rr-bar-wrap"><div class="rr-bar rr-red" style="width:1%;"></div></div><span class="rr-pct">1%</span></div>
+          <div class="rating-row"><span class="rr-label">1 star</span><div class="rr-bar-wrap"><div class="rr-bar rr-red" style="width:1%;"></div></div><span class="rr-pct">1%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glowing-divider"></div>
+
+<!-- ══ ABOUT ══ -->
+<section id="about" class="section-pad about-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <div class="about-img-wrap">
+          <div class="about-glow">🎓</div>
+          <div class="about-stat as-left"><h4>15+</h4><p>Years of Excellence</p></div>
+          <div class="about-stat as-right"><h4>45+</h4><p>Expert Faculties</p></div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <span class="section-badge">🏫 About EduNova</span>
+        <h2 class="section-title">Empowering Students <span>Since 2009</span></h2>
+        <p class="about-desc">EduNova Coaching Classes was founded with a singular vision — to make quality education accessible to every aspiring student. Over 15 years, we've evolved from a small classroom to a premier coaching institute trusted by thousands of families across the region.</p>
+        <ul class="about-list">
+          <li>
+            <i class="bi bi-mortarboard-fill"></i>
+            <div><h6>IIT / NIT Alumni Faculty</h6><p>Learn from teachers who walked the same path and know exactly what it takes.</p></div>
+          </li>
+          <li>
+            <i class="bi bi-shield-check-fill"></i>
+            <div><h6>Result-Oriented Approach</h6><p>Data-driven teaching with continuous assessment for consistent improvement.</p></div>
+          </li>
+          <li>
+            <i class="bi bi-people-fill"></i>
+            <div><h6>Small Batch Sizes (30 Max)</h6><p>Capped batches ensuring personal attention and interactive learning.</p></div>
+          </li>
+          <li>
+            <i class="bi bi-geo-alt-fill"></i>
+            <div><h6>Conveniently Located</h6><p>Central campus with excellent transport connectivity and a safe environment.</p></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glowing-divider"></div>
+
+<!-- ══ FAQ ══ -->
+<section class="section-pad faq-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge">❓ FAQs</span>
+      <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">When does the new batch start? <i class="bi bi-plus-lg"></i></div>
+          <div class="faq-a">New batches start every June and January. Rolling admissions are also available based on seat availability. Contact us to know exact upcoming dates.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Are online classes available? <i class="bi bi-plus-lg"></i></div>
+          <div class="faq-a">Yes! All classes are streamed live online with recorded backups available for 30 days. Students can attend via our app or web portal from anywhere.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">What scholarship tests do you conduct? <i class="bi bi-plus-lg"></i></div>
+          <div class="faq-a">We conduct the EduNova Scholarship Cum Admission Test (ESAT) every quarter. Top performers get up to 100% fee waiver. Special scholarships for girls and rural students are also available.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">What is the fee structure? <i class="bi bi-plus-lg"></i></div>
+          <div class="faq-a">JEE/NEET 2-year programs start at ₹80,000/year. Foundation courses start at ₹40,000/year. Flexible EMI options are available. Contact admissions for a full breakdown.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Do you provide study material? <i class="bi bi-plus-lg"></i></div>
+          <div class="faq-a">Yes! All students receive comprehensive modules, practice sheets, previous year papers and digital library access with 10,000+ questions — included in the fee.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">How can parents track student progress? <i class="bi bi-plus-lg"></i></div>
+          <div class="faq-a">Parents get a dedicated portal with test scores, attendance, teacher remarks and monthly reports. Quarterly parent-teacher meetings are also held.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glowing-divider"></div>
+
+<!-- ══ CTA ══ -->
+<section class="cta-section">
+  <div class="container text-center">
+    <span class="section-badge">🚀 Start Today</span>
+    <h2 class="section-title mt-3 mb-4">Ready to Begin Your <span>Success Story?</span></h2>
+    <p class="cta-sub">Join thousands of students who transformed their journey. Seats are filling fast!</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
+      <a href="#contact" class="btn-primary-glow">Enroll Now <i class="bi bi-arrow-right ms-1"></i></a>
+      <a href="https://wa.me/919999999999" target="_blank" class="btn-outline-glow"><i class="bi bi-whatsapp me-2 wa-green"></i>Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<div class="glowing-divider"></div>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge">📬 Get In Touch</span>
+      <h2 class="section-title">Contact <span>Us</span></h2>
+      <p class="section-sub mx-auto">Have questions? Fill the form and our admissions team will reach out within 24 hours.</p>
+    </div>
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <div class="info-card">
+          <div class="info-icon ii-purple"><i class="bi bi-geo-alt-fill"></i></div>
+          <div><h6>Visit Us</h6><p>123 Knowledge Park, Near City Center,<br>Pune, Maharashtra 411001</p></div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon ii-amber"><i class="bi bi-telephone-fill"></i></div>
+          <div><h6>Call Us</h6><p>+91 98765 43210<br>+91 87654 32109</p></div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon ii-green"><i class="bi bi-envelope-fill"></i></div>
+          <div><h6>Email Us</h6><p>admissions@edunova.in<br>info@edunova.in</p></div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon ii-purple"><i class="bi bi-clock-fill"></i></div>
+          <div><h6>Office Hours</h6><p>Mon – Sat: 9:00 AM – 7:00 PM<br>Sunday: 10:00 AM – 2:00 PM</p></div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="glass-card p-4 p-md-5">
+          <h4 class="form-title">Send an Inquiry</h4>
+          <div class="contact-form">
+            <div class="row g-0">
+              <div class="col-md-6 pe-md-2"><input type="text" placeholder="Your Full Name" id="cName"/></div>
+              <div class="col-md-6 ps-md-2"><input type="tel" placeholder="Mobile Number" id="cPhone"/></div>
+            </div>
+            <input type="email" placeholder="Email Address" id="cEmail"/>
+            <select id="cCourse">
+              <option value="" disabled selected>Select Course of Interest</option>
+              <option>JEE Main &amp; Advanced</option>
+              <option>NEET UG Preparation</option>
+              <option>Foundation (Class 8–10)</option>
+              <option>Board Exam Mastery</option>
+              <option>MHT-CET Crash Course</option>
+              <option>Olympiad Training</option>
+            </select>
+            <select id="cClass">
+              <option value="" disabled selected>Current Class / Grade</option>
+              <option>Class 8</option><option>Class 9</option><option>Class 10</option>
+              <option>Class 11</option><option>Class 12</option><option>Dropper</option>
+            </select>
+            <textarea placeholder="Your Message (Optional)" rows="4" id="cMsg"></textarea>
+            <button class="btn-primary-glow w-100" id="submitBtn" onclick="submitForm()">
+              Submit Inquiry <i class="bi bi-send-fill ms-2"></i>
+            </button>
+            <div id="formMsg" class="form-success">
+              ✅ Thank you! Our team will contact you within 24 hours.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">⚡ EduNova</div>
+        <p class="footer-desc">Shaping futures since 2009. Join thousands who achieved their dreams through expert guidance and a proven methodology.</p>
+        <div class="footer-socials">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://wa.me/919999999999" target="_blank"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4">
+        <h6 class="footer-heading">Quick Links</h6>
+        <a href="#home" class="footer-link">Home</a>
+        <a href="#courses" class="footer-link">Courses</a>
+        <a href="#about" class="footer-link">About Us</a>
+        <a href="#contact" class="footer-link">Contact</a>
+      </div>
+      <div class="col-lg-2 col-md-4">
+        <h6 class="footer-heading">Courses</h6>
+        <a href="#courses" class="footer-link">JEE Main &amp; Advanced</a>
+        <a href="#courses" class="footer-link">NEET UG</a>
+        <a href="#courses" class="footer-link">Foundation</a>
+        <a href="#courses" class="footer-link">Board Exams</a>
+        <a href="#courses" class="footer-link">MHT-CET</a>
+      </div>
+      <div class="col-lg-4 col-md-4">
+        <h6 class="footer-heading">Newsletter</h6>
+        <p class="footer-nl-text">Get exam tips, batch updates and scholarship alerts.</p>
+        <div class="newsletter-wrap">
+          <input type="email" class="nl-input" placeholder="Your email address" id="nlEmail"/>
+          <button class="nl-btn" onclick="subscribeNewsletter()">Subscribe</button>
+        </div>
+        <div id="nlMsg" class="nl-success">✅ Subscribed successfully!</div>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="footer-bottom">
+      <p>© 2025 EduNova Coaching Classes. All rights reserved.</p>
+      <p>Made with ❤️ for aspiring students</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ FLOATING BUTTONS ══ -->
+<a href="https://wa.me/919999999999" target="_blank" class="whatsapp-btn" title="Chat on WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+</a>
+<button class="up-btn" id="upBtn" onclick="scrollToTop()" title="Back to top">
+  <i class="bi bi-chevron-up"></i>
+</button>
+
+<!-- ══ SCRIPTS ══ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

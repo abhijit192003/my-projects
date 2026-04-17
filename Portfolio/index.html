@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CyberSec Portfolio | Elite Security Professional</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- PRANK: Fake Warning Overlay -->
+<div id="fake-warning" class="fake-warning-overlay">
+  <div class="fake-warning-box">
+    <div class="warning-header">
+      <i class="fas fa-skull-crossbones"></i>
+      <span>⚠ CRITICAL SECURITY ALERT ⚠</span>
+      <i class="fas fa-skull-crossbones"></i>
+    </div>
+    <div class="warning-body">
+      <div class="scan-line"></div>
+      <p class="warning-text">INTRUSION DETECTED</p>
+      <p class="warning-sub">Your IP: <span id="fake-ip">192.168.0.??</span></p>
+      <p class="warning-sub">Location: <span id="fake-location">Scanning...</span></p>
+      <div class="progress-bar-container">
+        <div class="fake-progress" id="fake-progress"></div>
+      </div>
+      <p class="progress-label">Tracing your connection... <span id="pct">0</span>%</p>
+      <p class="warning-small">Just kidding 😄 Welcome to my portfolio! You've been pranked by a cybersecurity expert.</p>
+      <button id="dismiss-warning" class="btn-dismiss">ENTER SECURE ZONE</button>
+    </div>
+  </div>
+</div>
+
+<!-- MATRIX CANVAS BACKGROUND -->
+<canvas id="matrix-bg"></canvas>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor-outer" id="cursor-outer"></div>
+<div class="cursor-inner" id="cursor-inner"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top cyber-nav" id="mainNav">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand cyber-logo" href="#">
+      <span class="logo-bracket">[</span>
+      <span class="logo-text">SEC</span>
+      <span class="logo-dot">•</span>
+      <span class="logo-text2">PRO</span>
+      <span class="logo-bracket">]</span>
+    </a>
+    <button class="navbar-toggler cyber-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="toggler-line"></span>
+      <span class="toggler-line"></span>
+      <span class="toggler-line"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link cyber-link" href="#home">HOME</a></li>
+        <li class="nav-item"><a class="nav-link cyber-link" href="#about">ABOUT</a></li>
+        <li class="nav-item"><a class="nav-link cyber-link" href="#skills">SKILLS</a></li>
+        <li class="nav-item"><a class="nav-link cyber-link" href="#certs">CERTIFICATIONS</a></li>
+        <li class="nav-item"><a class="nav-link cyber-link" href="#projects">PROJECTS</a></li>
+        <li class="nav-item"><a class="nav-link cyber-link" href="#contact">CONTACT</a></li>
+      </ul>
+      <div class="nav-status ms-3">
+        <span class="status-dot"></span>
+        <span class="status-text">SECURE</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO SECTION ========== -->
+<section id="home" class="hero-section">
+  <div class="hero-grid"></div>
+  <div class="hero-particles" id="hero-particles"></div>
+  <div class="container-fluid h-100">
+    <div class="row h-100 align-items-center">
+      <div class="col-lg-7 hero-left">
+        <div class="hero-tag">
+          <span class="tag-line"></span>
+          <span>CYBERSECURITY PROFESSIONAL</span>
+          <span class="tag-line"></span>
+        </div>
+        <h1 class="hero-title">
+          <span class="title-line1">ETHICAL</span><br/>
+          <span class="title-line2">HACKER</span><br/>
+          <span class="title-line3">& SECURITY</span><br/>
+          <span class="title-line4">EXPERT</span>
+        </h1>
+        <div class="hero-typewriter">
+          <span class="tw-prompt">root@secpro:~$</span>
+          <span class="tw-text" id="typewriter"></span>
+          <span class="tw-cursor">_</span>
+        </div>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn-cyber-primary">
+            <span class="btn-glow"></span>
+            <i class="fas fa-terminal me-2"></i>VIEW PROJECTS
+          </a>
+          <a href="#contact" class="btn-cyber-secondary">
+            <i class="fas fa-satellite-dish me-2"></i>CONTACT
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num" data-count="50">0</span><span class="stat-num">+</span>
+            <span class="stat-label">TOOLS MASTERED</span>
+          </div>
+          <div class="stat-div"></div>
+          <div class="stat-item">
+            <span class="stat-num" data-count="5">0</span><span class="stat-num">+</span>
+            <span class="stat-label">CERTIFICATIONS</span>
+          </div>
+          <div class="stat-div"></div>
+          <div class="stat-item">
+            <span class="stat-num" data-count="100">0</span><span class="stat-num">+</span>
+            <span class="stat-label">VULNERABILITIES FOUND</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 hero-right d-none d-lg-flex">
+        <div class="hero-3d-wrapper">
+          <div class="orbit-ring ring1"></div>
+          <div class="orbit-ring ring2"></div>
+          <div class="orbit-ring ring3"></div>
+          <div class="cyber-sphere">
+            <div class="sphere-inner">
+              <div class="sphere-icon"><i class="fas fa-shield-halved"></i></div>
+              <div class="sphere-text">PROTECTED</div>
+            </div>
+          </div>
+          <div class="orbit-dot dot1"><i class="fas fa-lock"></i></div>
+          <div class="orbit-dot dot2"><i class="fas fa-bug"></i></div>
+          <div class="orbit-dot dot3"><i class="fas fa-network-wired"></i></div>
+          <div class="orbit-dot dot4"><i class="fas fa-eye"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- ========== ABOUT SECTION ========== -->
+<section id="about" class="about-section">
+  <div class="section-bg-text">ABOUT</div>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// WHO AM I</div>
+      <h2 class="section-title">ABOUT <span class="highlight">ME</span></h2>
+    </div>
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <div class="about-card-3d">
+          <div class="about-card-inner">
+            <div class="about-avatar">
+              <div class="avatar-ring"></div>
+              <div class="avatar-content">
+                <i class="fas fa-user-secret avatar-icon"></i>
+              </div>
+              <div class="avatar-badge">
+                <i class="fas fa-shield-halved"></i>
+                <span>CEH</span>
+              </div>
+            </div>
+            <div class="about-card-info">
+              <div class="info-line">
+                <span class="info-label">ROLE:</span>
+                <span class="info-value">Cybersecurity Analyst</span>
+              </div>
+              <div class="info-line">
+                <span class="info-label">STATUS:</span>
+                <span class="info-value online">● AVAILABLE</span>
+              </div>
+              <div class="info-line">
+                <span class="info-label">CLEARANCE:</span>
+                <span class="info-value">TOP SECRET</span>
+              </div>
+              <div class="info-line">
+                <span class="info-label">LOCATION:</span>
+                <span class="info-value">India</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="about-content">
+          <p class="about-text">
+            A highly skilled <span class="text-accent">Cybersecurity Professional</span> with expertise in penetration testing, vulnerability assessment, ethical hacking, and digital forensics. Passionate about safeguarding digital assets and identifying security gaps before malicious actors do.
+          </p>
+          <p class="about-text">
+            With deep expertise in <span class="text-accent">VAPT, WAPT, SOC operations</span>, and network security, I bring a comprehensive approach to securing enterprise environments. Trained in CEH and CHFI methodologies with hands-on experience using Kali Linux and advanced security tools.
+          </p>
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <i class="fas fa-crosshairs"></i>
+              <span>Red Team Operations</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fas fa-shield-virus"></i>
+              <span>Blue Team Defense</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fas fa-magnifying-glass-chart"></i>
+              <span>Threat Intelligence</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fas fa-fingerprint"></i>
+              <span>Digital Forensics</span>
+            </div>
+          </div>
+          <a href="#" class="btn-cyber-primary mt-4">
+            <i class="fas fa-download me-2"></i>DOWNLOAD RESUME
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SKILLS SECTION ========== -->
+<section id="skills" class="skills-section">
+  <div class="section-bg-text">SKILLS</div>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// CAPABILITIES</div>
+      <h2 class="section-title">SKILL <span class="highlight">MATRIX</span></h2>
+    </div>
+
+    <div class="skills-grid">
+
+      <!-- Skill Card: Kali Linux -->
+      <div class="skill-card" data-tilt>
+        <div class="skill-card-glow"></div>
+        <div class="skill-icon-wrap"><i class="fab fa-linux"></i></div>
+        <h4>Kali Linux</h4>
+        <div class="skill-tools">
+          <span>Metasploit</span><span>Nmap</span><span>Burp Suite</span>
+          <span>Wireshark</span><span>Aircrack-ng</span><span>John the Ripper</span>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar" data-width="95"></div>
+        </div>
+        <span class="skill-pct">95%</span>
+      </div>
+
+      <!-- Skill Card: CCNA -->
+      <div class="skill-card" data-tilt>
+        <div class="skill-card-glow"></div>
+        <div class="skill-icon-wrap"><i class="fas fa-network-wired"></i></div>
+        <h4>CCNA / Networking</h4>
+        <div class="skill-tools">
+          <span>Routing</span><span>Switching</span><span>VLANs</span>
+          <span>Firewalls</span><span>VPN</span><span>OSI Model</span>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar" data-width="88"></div>
+        </div>
+        <span class="skill-pct">88%</span>
+      </div>
+
+      <!-- Skill Card: VAPT -->
+      <div class="skill-card featured" data-tilt>
+        <div class="skill-card-glow"></div>
+        <div class="skill-icon-wrap"><i class="fas fa-bug"></i></div>
+        <h4>VAPT / WAPT</h4>
+        <div class="skill-tools">
+          <span>Web App Testing</span><span>Network Pentest</span><span>OWASP Top 10</span>
+          <span>SQLi</span><span>XSS</span><span>CSRF</span>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar" data-width="92"></div>
+        </div>
+        <span class="skill-pct">92%</span>
+      </div>
+
+      <!-- Skill Card: CEH -->
+      <div class="skill-card" data-tilt>
+        <div class="skill-card-glow"></div>
+        <div class="skill-icon-wrap"><i class="fas fa-user-ninja"></i></div>
+        <h4>CEH / Ethical Hacking</h4>
+        <div class="skill-tools">
+          <span>Reconnaissance</span><span>Scanning</span><span>Exploitation</span>
+          <span>Post Exploit</span><span>Covering Tracks</span><span>Social Eng.</span>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar" data-width="90"></div>
+        </div>
+        <span class="skill-pct">90%</span>
+      </div>
+
+      <!-- Skill Card: SOC -->
+      <div class="skill-card" data-tilt>
+        <div class="skill-card-glow"></div>
+        <div class="skill-icon-wrap"><i class="fas fa-radar"></i></div>
+        <h4>SOC Operations</h4>
+        <div class="skill-tools">
+          <span>SIEM</span><span>Log Analysis</span><span>Incident Response</span>
+          <span>Threat Hunting</span><span>IDS/IPS</span><span>EDR</span>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar" data-width="85"></div>
+        </div>
+        <span class="skill-pct">85%</span>
+      </div>
+
+      <!-- Skill Card: CHFI -->
+      <div class="skill-card" data-tilt>
+        <div class="skill-card-glow"></div>
+        <div class="skill-icon-wrap"><i class="fas fa-fingerprint"></i></div>
+        <h4>CHFI / Forensics</h4>
+        <div class="skill-tools">
+          <span>Autopsy</span><span>FTK</span><span>Volatility</span>
+          <span>Chain of Custody</span><span>Disk Imaging</span><span>Memory Forensics</span>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar" data-width="82"></div>
+        </div>
+        <span class="skill-pct">82%</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== CERTIFICATIONS SECTION ========== -->
+<section id="certs" class="certs-section">
+  <div class="section-bg-text">CERTS</div>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// CREDENTIALS</div>
+      <h2 class="section-title">CERTIFI<span class="highlight">CATIONS</span></h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-md-4 col-sm-6">
+        <div class="cert-card">
+          <div class="cert-hologram"></div>
+          <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+          <h4>CEH</h4>
+          <p>Certified Ethical Hacker</p>
+          <div class="cert-badge">EC-COUNCIL</div>
+          <div class="cert-id">ID: #CEH-XXXX</div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-sm-6">
+        <div class="cert-card">
+          <div class="cert-hologram"></div>
+          <div class="cert-icon"><i class="fas fa-magnifying-glass"></i></div>
+          <h4>CHFI</h4>
+          <p>Computer Hacking Forensics Investigator</p>
+          <div class="cert-badge">EC-COUNCIL</div>
+          <div class="cert-id">ID: #CHFI-XXXX</div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-sm-6">
+        <div class="cert-card">
+          <div class="cert-hologram"></div>
+          <div class="cert-icon"><i class="fas fa-network-wired"></i></div>
+          <h4>CCNA</h4>
+          <p>Cisco Certified Network Associate</p>
+          <div class="cert-badge">CISCO</div>
+          <div class="cert-id">ID: #CCNA-XXXX</div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-sm-6">
+        <div class="cert-card">
+          <div class="cert-hologram"></div>
+          <div class="cert-icon"><i class="fas fa-spider"></i></div>
+          <h4>WAPT</h4>
+          <p>Web Application Penetration Testing</p>
+          <div class="cert-badge">CERTIFIED</div>
+          <div class="cert-id">ID: #WAPT-XXXX</div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-sm-6">
+        <div class="cert-card">
+          <div class="cert-hologram"></div>
+          <div class="cert-icon"><i class="fas fa-shield-halved"></i></div>
+          <h4>VAPT</h4>
+          <p>Vulnerability Assessment & Penetration Testing</p>
+          <div class="cert-badge">CERTIFIED</div>
+          <div class="cert-id">ID: #VAPT-XXXX</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROJECTS SECTION ========== -->
+<section id="projects" class="projects-section">
+  <div class="section-bg-text">PROJECTS</div>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// OPERATIONS</div>
+      <h2 class="section-title">SECURITY <span class="highlight">PROJECTS</span></h2>
+    </div>
+    <div class="row g-4">
+
+      <div class="col-lg-4 col-md-6">
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-tag red">PENTEST</span>
+            <i class="fas fa-external-link-alt project-link"></i>
+          </div>
+          <div class="project-icon"><i class="fas fa-spider"></i></div>
+          <h4>Web App Penetration Test</h4>
+          <p>Full-scope WAPT engagement on a corporate web application. Discovered critical SQLi, XSS, and IDOR vulnerabilities using Burp Suite and custom scripts.</p>
+          <div class="project-tech">
+            <span>Burp Suite</span><span>SQLMap</span><span>Python</span>
+          </div>
+          <div class="project-status">
+            <span class="status-badge success">COMPLETED</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-tag blue">FORENSICS</span>
+            <i class="fas fa-external-link-alt project-link"></i>
+          </div>
+          <div class="project-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+          <h4>Digital Forensics Investigation</h4>
+          <p>End-to-end forensic investigation on a compromised Windows system. Recovered deleted files, analyzed memory dumps, and traced attacker footprints.</p>
+          <div class="project-tech">
+            <span>Autopsy</span><span>Volatility</span><span>FTK</span>
+          </div>
+          <div class="project-status">
+            <span class="status-badge success">COMPLETED</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-tag red">RED TEAM</span>
+            <i class="fas fa-external-link-alt project-link"></i>
+          </div>
+          <div class="project-icon"><i class="fas fa-crosshairs"></i></div>
+          <h4>Network Infrastructure Audit</h4>
+          <p>Comprehensive network security audit covering VLAN hopping, ARP spoofing, and firewall bypass techniques on an enterprise network environment.</p>
+          <div class="project-tech">
+            <span>Nmap</span><span>Metasploit</span><span>Wireshark</span>
+          </div>
+          <div class="project-status">
+            <span class="status-badge success">COMPLETED</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-tag blue">SOC</span>
+            <i class="fas fa-external-link-alt project-link"></i>
+          </div>
+          <div class="project-icon"><i class="fas fa-radar"></i></div>
+          <h4>SOC Dashboard & Alert System</h4>
+          <p>Built a custom SOC monitoring dashboard integrated with SIEM for real-time threat detection, log correlation, and automated incident alerting.</p>
+          <div class="project-tech">
+            <span>Splunk</span><span>Python</span><span>ELK Stack</span>
+          </div>
+          <div class="project-status">
+            <span class="status-badge warning">IN PROGRESS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-tag red">EXPLOIT</span>
+            <i class="fas fa-external-link-alt project-link"></i>
+          </div>
+          <div class="project-icon"><i class="fas fa-terminal"></i></div>
+          <h4>Wifi Security Assessment</h4>
+          <p>WPA2/WPA3 security assessment using Aircrack-ng suite. Demonstrated PMKID attacks and evil twin AP techniques in controlled lab environments.</p>
+          <div class="project-tech">
+            <span>Aircrack-ng</span><span>Hashcat</span><span>Kali Linux</span>
+          </div>
+          <div class="project-status">
+            <span class="status-badge success">COMPLETED</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-tag blue">DEFENSE</span>
+            <i class="fas fa-external-link-alt project-link"></i>
+          </div>
+          <div class="project-icon"><i class="fas fa-shield-virus"></i></div>
+          <h4>Malware Analysis Lab</h4>
+          <p>Setup isolated malware sandbox using VMs. Performed static and dynamic analysis of ransomware samples, documenting IOCs and TTPs for threat intel.</p>
+          <div class="project-tech">
+            <span>Any.run</span><span>IDA Pro</span><span>Cuckoo</span>
+          </div>
+          <div class="project-status">
+            <span class="status-badge success">COMPLETED</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT SECTION ========== -->
+<section id="contact" class="contact-section">
+  <div class="section-bg-text">CONTACT</div>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// CONNECT</div>
+      <h2 class="section-title">ESTABLISH <span class="highlight">CONTACT</span></h2>
+    </div>
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <div class="contact-info">
+          <div class="contact-terminal">
+            <div class="terminal-header">
+              <span class="t-btn red"></span>
+              <span class="t-btn yellow"></span>
+              <span class="t-btn green"></span>
+              <span class="t-title">contact.sh</span>
+            </div>
+            <div class="terminal-body">
+              <p><span class="t-cmd">$</span> whois secpro</p>
+              <p class="t-out">Name: Security Professional</p>
+              <p class="t-out">Role: Cybersecurity Analyst</p>
+              <p><span class="t-cmd">$</span> cat contact.txt</p>
+              <p class="t-out"><i class="fas fa-envelope me-2"></i>secpro@domain.com</p>
+              <p class="t-out"><i class="fas fa-phone me-2"></i>+91 XXXXX XXXXX</p>
+              <p class="t-out"><i class="fas fa-location-dot me-2"></i>India</p>
+              <p><span class="t-cmd">$</span> <span class="t-blink">█</span></p>
+            </div>
+          </div>
+          <div class="social-links">
+            <a href="#" class="social-btn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-btn"><i class="fas fa-globe"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <form class="contact-form" id="contactForm">
+          <div class="form-group mb-3">
+            <label class="form-label cyber-label">YOUR NAME</label>
+            <input type="text" class="form-control cyber-input" placeholder="Enter your name" required/>
+          </div>
+          <div class="form-group mb-3">
+            <label class="form-label cyber-label">EMAIL ADDRESS</label>
+            <input type="email" class="form-control cyber-input" placeholder="your@email.com" required/>
+          </div>
+          <div class="form-group mb-3">
+            <label class="form-label cyber-label">SUBJECT</label>
+            <input type="text" class="form-control cyber-input" placeholder="Security consultation / Collaboration" required/>
+          </div>
+          <div class="form-group mb-4">
+            <label class="form-label cyber-label">MESSAGE</label>
+            <textarea class="form-control cyber-input" rows="5" placeholder="Your message..." required></textarea>
+          </div>
+          <button type="submit" class="btn-cyber-primary w-100">
+            <i class="fas fa-paper-plane me-2"></i>TRANSMIT MESSAGE
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="cyber-footer">
+  <div class="footer-grid"></div>
+  <div class="container text-center">
+    <div class="footer-logo">
+      <span class="logo-bracket">[</span>
+      <span class="logo-text">SEC</span>
+      <span class="logo-dot">•</span>
+      <span class="logo-text2">PRO</span>
+      <span class="logo-bracket">]</span>
+    </div>
+    <p class="footer-text">© 2025 CyberSec Pro | Secured with <i class="fas fa-heart text-danger"></i> & Ethical Hacking</p>
+    <p class="footer-quote">"The quieter you become, the more you are able to hear." — Kali Linux</p>
+  </div>
+</footer>
+
+<!-- AI CHATBOT -->
+<div class="chatbot-fab" id="chatbot-fab" title="AI Security Assistant">
+  <div class="fab-pulse"></div>
+  <i class="fas fa-robot"></i>
+</div>
+
+<div class="chatbot-window" id="chatbot-window">
+  <div class="chatbot-header">
+    <div class="chatbot-avatar"><i class="fas fa-robot"></i></div>
+    <div class="chatbot-title">
+      <span>SecBot AI</span>
+      <span class="chatbot-status">● Online</span>
+    </div>
+    <button class="chatbot-close" id="chatbot-close"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="chatbot-messages" id="chatbot-messages">
+    <div class="chat-msg bot">
+      <div class="msg-bubble">👋 Hello! I'm <strong>SecBot</strong> — an AI assistant specialized in cybersecurity. Ask me anything about ethical hacking, security tools, or this portfolio!</div>
+    </div>
+  </div>
+  <div class="chatbot-input-area">
+    <input type="text" id="chatbot-input" class="chatbot-input" placeholder="Ask about security..."/>
+    <button class="chatbot-send" id="chatbot-send"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<!-- PRANK: Konami Code Easter Egg Overlay -->
+<div class="easter-egg" id="easter-egg">
+  <div class="easter-content">
+    <h2>🕹️ HACKER MODE ACTIVATED</h2>
+    <p>You know the Konami Code? You ARE a hacker! 🔓</p>
+    <p class="easter-code">↑ ↑ ↓ ↓ ← → ← → B A</p>
+    <button id="close-easter">CLOSE</button>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

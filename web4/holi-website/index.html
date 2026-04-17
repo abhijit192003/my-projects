@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="होली मुबारक हो! Celebrate the Festival of Colors - Happy Holi 2025" />
+  <title>🎨 होली मुबारक हो · Happy Holi – Codix IT</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════
+     CUSTOM CURSOR
+══════════════════════════ -->
+<div id="cursor"></div>
+<div id="cursor-follower"></div>
+
+<!-- ══════════════════════════
+     PAGE LOADER
+══════════════════════════ -->
+<div id="loader">
+  <div class="loader-emoji">🎨</div>
+  <p class="loader-text">रंग बरसे · Loading Colors…</p>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- ══════════════════════════
+     PARTICLE CANVAS
+══════════════════════════ -->
+<canvas id="canvas"></canvas>
+
+<!-- ══════════════════════════
+     NAVBAR
+══════════════════════════ -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#hero">
+      🎨 होली<span>Holi</span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#colors">Colors</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#celebrate">Celebrate</a></li>
+        <li class="nav-item"><a class="nav-link" href="#food">Food</a></li>
+        <li class="nav-item"><a class="nav-link" href="#wishes">Wishes</a></li>
+        <li class="nav-item ms-lg-2">
+          <a class="nav-link nav-cta" href="#greeting">
+            <i class="bi bi-card-image me-1"></i> Make a Card
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════
+     HERO SECTION
+══════════════════════════ -->
+<section id="hero">
+  <!-- Blobs -->
+  <div class="hero-blob" style="width:600px;height:600px;background:radial-gradient(circle,#FF3E7F,transparent);top:-150px;left:-200px"></div>
+  <div class="hero-blob" style="width:500px;height:500px;background:radial-gradient(circle,#FFD600,transparent);bottom:-100px;right:-150px;animation-delay:-4s"></div>
+  <div class="hero-blob" style="width:350px;height:350px;background:radial-gradient(circle,#00C853,transparent);top:30%;left:40%;animation-delay:-2s"></div>
+
+  <div class="container">
+    <div class="row align-items-center min-vh-100 py-5">
+
+      <!-- LEFT: TEXT -->
+      <div class="col-lg-6">
+        <div class="hero-tag">
+          <i class="bi bi-stars"></i> रंगों का त्योहार · Festival of Colors
+        </div>
+        <h1 class="hero-hindi">होली मुबारक हो!</h1>
+        <h2 class="hero-eng">
+          Happy <span class="color-word">Holi</span><br>2025
+        </h2>
+        <p class="hero-sub">
+          खुशियों से भरी हो आपकी होली, हर पल रंगीन रहे जिंदगी।<br>
+          <em>May your life be filled with vibrant colors, joy and laughter this Holi!</em>
+        </p>
+
+        <!-- Typing animation -->
+        <p style="font-size:1.2rem;font-weight:600;color:var(--pink);min-height:2rem;">
+          <span id="typing-text"></span><span style="animation:fadeUp .5s ease infinite alternate;opacity:.6">|</span>
+        </p>
+
+        <div class="hero-btns d-flex flex-wrap gap-3 mt-3">
+          <a href="#gallery" class="btn-holi-primary">
+            <i class="bi bi-images"></i> Gallery देखें
+          </a>
+          <a href="#greeting" class="btn-holi-outline">
+            <i class="bi bi-send-heart"></i> कार्ड बनाएं
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num">5000+</span>
+            <span class="stat-lbl">वर्ष पुराना<br>Years Old</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">100+</span>
+            <span class="stat-lbl">देशों में मनाया<br>Countries</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">∞</span>
+            <span class="stat-lbl">रंग खुशियाँ<br>Colors & Joy</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: IMAGE -->
+      <div class="col-lg-6 mt-5 mt-lg-0 text-center">
+        <div class="hero-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?w=620&q=85&auto=format&fit=crop"
+            alt="Holi Festival Celebration"
+            class="hero-img-main img-fluid"
+          />
+          <!-- Float badge 1 -->
+          <div class="hero-badge-float" style="top:-1rem;right:1rem;top:10px;right:-10px">
+            <span class="badge-icon">🌸</span>
+            <div>
+              <div style="font-size:.75rem;color:var(--text-soft)">Spring Festival</div>
+              <div style="font-size:.88rem">Phalgun Purnima</div>
+            </div>
+          </div>
+          <!-- Float badge 2 -->
+          <div class="hero-badge-float" style="bottom:20px;left:-10px;animation-delay:-2.5s">
+            <span class="badge-icon">🎨</span>
+            <div>
+              <div style="font-size:.75rem;color:var(--text-soft)">Today's vibe</div>
+              <div style="font-size:.88rem">रंगों में डूब जाओ!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div style="position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);text-align:center;animation:bob 2s ease-in-out infinite">
+    <div style="font-size:.78rem;letter-spacing:2px;color:var(--text-soft);font-weight:500">SCROLL</div>
+    <div style="font-size:1.2rem;margin-top:.3rem">↓</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     MARQUEE
+══════════════════════════ -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">🌺 होली है! HOLI HAI!</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">🎨 रंग बरसे · Colors Rain</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">🌸 बुरा न मानो होली है!</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">✨ Happy Holi 2025</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">🎉 जश्न का दिन · Day of Celebration</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">💛 Rang De Basanti · रंग दे बसंती</span>
+    <span class="marquee-dot"></span>
+    <!-- Duplicate for seamless loop -->
+    <span class="marquee-item">🌺 होली है! HOLI HAI!</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">🎨 रंग बरसे · Colors Rain</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">🌸 बुरा न मानो होली है!</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">✨ Happy Holi 2025</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">🎉 जश्न का दिन · Day of Celebration</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">💛 Rang De Basanti · रंग दे बसंती</span>
+    <span class="marquee-dot"></span>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     ABOUT / STORY
+══════════════════════════ -->
+<section id="about">
+  <div class="container py-5">
+    <div class="row align-items-center g-5">
+
+      <!-- Image -->
+      <div class="col-lg-5 reveal from-left">
+        <img
+          src="https://images.unsplash.com/photo-1543269664-76bc3997d9ea?w=580&q=85&auto=format&fit=crop"
+          alt="Holi Colors Festival"
+          class="about-img"
+        />
+      </div>
+
+      <!-- Text -->
+      <div class="col-lg-7 reveal from-right">
+        <span class="section-tag" style="background:rgba(255,62,127,.1);color:var(--pink)">🪔 इतिहास · History</span>
+        <h2 class="section-title">होली की कहानी<br><span class="accent">The Story of Holi</span></h2>
+        <p class="section-sub mb-4">
+          होली एक प्राचीन हिंदू त्योहार है, जो फाल्गुन माह की पूर्णिमा को मनाया जाता है। यह बुराई पर अच्छाई की जीत का प्रतीक है।
+        </p>
+
+        <div class="about-feature">
+          <div class="about-icon" style="background:rgba(255,62,127,.1)">🔥</div>
+          <div>
+            <h5 style="color:var(--pink)">होलिका दहन · Holika Dahan</h5>
+            <p>होली से एक दिन पहले होलिका दहन होता है — बुराई के दहन का प्रतीक। The eve bonfire symbolizes burning of evil.</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-icon" style="background:rgba(255,214,0,.15)">🌺</div>
+          <div>
+            <h5 style="color:var(--orange)">रंगवाली होली · Rangwali Holi</h5>
+            <p>रंग, गुलाल और पानी से खेलकर खुशियाँ मनाते हैं। Play with colors, gulal, and water to spread joy.</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-icon" style="background:rgba(0,200,83,.1)">🎵</div>
+          <div>
+            <h5 style="color:var(--green)">संगीत और नृत्य · Music & Dance</h5>
+            <p>ढोल, झाँझ और होली के गीतों के साथ नृत्य। Dhol beats, folk songs and festive dance fill the air.</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-icon" style="background:rgba(0,188,212,.1)">🍬</div>
+          <div>
+            <h5 style="color:var(--cyan)">मिठाई-ठंडाई · Sweets & Thandai</h5>
+            <p>गुझिया, मालपुआ और ठंडाई से उत्सव और मीठा होता है। Gujiya, malpua & thandai sweeten every celebration.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     COUNTER
+══════════════════════════ -->
+<section id="counter-section">
+  <div class="container py-3">
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3 reveal" data-delay="1">
+        <span class="counter-num" data-target="5000" data-suffix="+">0</span>
+        <div class="counter-lbl">Years Old</div>
+        <div class="counter-hindi">वर्ष पुराना त्योहार</div>
+      </div>
+      <div class="col-6 col-md-3 reveal" data-delay="2">
+        <span class="counter-num" data-target="100" data-suffix="+">0</span>
+        <div class="counter-lbl">Countries Celebrate</div>
+        <div class="counter-hindi">देशों में मनाया जाता है</div>
+      </div>
+      <div class="col-6 col-md-3 reveal" data-delay="3">
+        <span class="counter-num" data-target="500" data-suffix="M+">0</span>
+        <div class="counter-lbl">People Celebrate</div>
+        <div class="counter-hindi">लोग मनाते हैं</div>
+      </div>
+      <div class="col-6 col-md-3 reveal" data-delay="4">
+        <span class="counter-num" data-target="7" data-suffix="">0</span>
+        <div class="counter-lbl">Sacred Colors</div>
+        <div class="counter-hindi">पवित्र रंग</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     COLORS SECTION
+══════════════════════════ -->
+<section id="colors">
+  <div class="container py-5">
+    <div class="text-center mb-5 reveal">
+      <span class="section-tag" style="background:rgba(255,109,0,.1);color:var(--orange)">🎨 रंग · Colors</span>
+      <h2 class="section-title">होली के रंगों का महत्व</h2>
+      <p class="section-title accent" style="font-size:1.5rem;margin-top:-.3rem">Significance of Holi Colors</p>
+      <p class="section-sub mx-auto">हर रंग एक भावना है, एक कहानी है। Every color carries a deeper meaning in Holi.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-2 reveal" data-delay="1">
+        <div class="color-card" style="border-top-color:var(--pink)">
+          <div class="color-ball" style="background:radial-gradient(circle at 35% 35%,#ff80ab,var(--pink))">🩷</div>
+          <h5>Pink · गुलाबी</h5>
+          <div class="hindi-name">गुलाबी</div>
+          <div class="color-meaning">Love & Friendship प्यार</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal" data-delay="2">
+        <div class="color-card" style="border-top-color:var(--yellow)">
+          <div class="color-ball" style="background:radial-gradient(circle at 35% 35%,#fff176,var(--yellow))">💛</div>
+          <h5>Yellow · पीला</h5>
+          <div class="hindi-name">पीला</div>
+          <div class="color-meaning">Joy & Prosperity समृद्धि</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal" data-delay="3">
+        <div class="color-card" style="border-top-color:var(--green)">
+          <div class="color-ball" style="background:radial-gradient(circle at 35% 35%,#b9f6ca,var(--green))">💚</div>
+          <h5>Green · हरा</h5>
+          <div class="hindi-name">हरा</div>
+          <div class="color-meaning">Nature & New Life प्रकृति</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal" data-delay="4">
+        <div class="color-card" style="border-top-color:var(--cyan)">
+          <div class="color-ball" style="background:radial-gradient(circle at 35% 35%,#b2ebf2,var(--cyan))">🩵</div>
+          <h5>Blue · नीला</h5>
+          <div class="hindi-name">नीला</div>
+          <div class="color-meaning">Lord Krishna कृष्ण</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal" data-delay="5">
+        <div class="color-card" style="border-top-color:var(--orange)">
+          <div class="color-ball" style="background:radial-gradient(circle at 35% 35%,#ffe0b2,var(--orange))">🧡</div>
+          <h5>Orange · नारंगी</h5>
+          <div class="hindi-name">नारंगी</div>
+          <div class="color-meaning">Courage & Energy साहस</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal" data-delay="6">
+        <div class="color-card" style="border-top-color:var(--purple)">
+          <div class="color-ball" style="background:radial-gradient(circle at 35% 35%,#e1bee7,var(--purple))">💜</div>
+          <h5>Purple · बैंगनी</h5>
+          <div class="hindi-name">बैंगनी</div>
+          <div class="color-meaning">Spirituality आध्यात्म</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     GALLERY
+══════════════════════════ -->
+<section id="gallery">
+  <div class="container py-5">
+    <div class="text-center mb-5 reveal">
+      <span class="section-tag" style="background:rgba(0,200,83,.1);color:var(--green)">📸 गैलरी · Gallery</span>
+      <h2 class="section-title">होली की <span class="accent">तस्वीरें</span></h2>
+      <p class="section-sub mx-auto">रंगों में डूबे पलों की खूबसूरत यादें · Beautiful memories dipped in color</p>
+    </div>
+
+    <div class="gallery-grid reveal">
+      <div class="gallery-item"
+           data-src="https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?w=900&q=85&auto=format&fit=crop"
+           data-caption="🎨 होली का जश्न · Holi Celebration">
+        <img src="https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?w=700&q=80&auto=format&fit=crop" alt="Holi Celebration" />
+        <div class="gallery-overlay"><p>🎨 होली का जश्न · Celebration</p></div>
+      </div>
+      <div class="gallery-item"
+           data-src="https://images.unsplash.com/photo-1615800098779-1be32e60cca3?w=800&q=85"
+           data-caption="🌺 रंग बरसे · Colors Rain">
+        <img src="https://images.unsplash.com/photo-1615800098779-1be32e60cca3?w=400&q=80" alt="Holi Colors" />
+        <div class="gallery-overlay"><p>🌺 रंग बरसे</p></div>
+      </div>
+      <div class="gallery-item"
+           data-src="https://images.unsplash.com/photo-1563219988-cb74f0f3a9c2?w=800&q=85"
+           data-caption="🌸 रंग-गुलाल · Gulal">
+        <img src="https://images.unsplash.com/photo-1563219988-cb74f0f3a9c2?w=400&q=80" alt="Gulal Colors" />
+        <div class="gallery-overlay"><p>🌸 रंग-गुलाल</p></div>
+      </div>
+      <div class="gallery-item"
+           data-src="https://images.unsplash.com/photo-1605021989698-c84ded55be84?w=800&q=85"
+           data-caption="🎉 खुशियाँ · Joy">
+        <img src="https://images.unsplash.com/photo-1605021989698-c84ded55be84?w=400&q=80" alt="Holi Joy" />
+        <div class="gallery-overlay"><p>🎉 खुशियाँ · Joy</p></div>
+      </div>
+      <div class="gallery-item"
+           data-src="https://images.unsplash.com/photo-1593349241059-3fcbb1040099?w=800&q=85"
+           data-caption="🔥 होलिका दहन · Holika Dahan">
+        <img src="https://images.unsplash.com/photo-1593349241059-3fcbb1040099?w=400&q=80" alt="Holika Dahan" />
+        <div class="gallery-overlay"><p>🔥 होलिका दहन</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" style="position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .3s">
+  <style>#lightbox.show{opacity:1!important;pointer-events:all!important}</style>
+  <button id="lightbox-close" style="position:absolute;top:1.5rem;right:2rem;background:none;border:none;color:white;font-size:2rem;cursor:pointer;z-index:1">&times;</button>
+  <img id="lightbox-img" src="" alt="" style="max-width:90vw;max-height:80vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6)" />
+  <p id="lightbox-caption" style="color:rgba(255,255,255,.8);margin-top:1rem;font-size:1rem;font-weight:600"></p>
+</div>
+
+<!-- ══════════════════════════
+     HOW TO CELEBRATE
+══════════════════════════ -->
+<section id="celebrate">
+  <div class="container py-5">
+    <div class="text-center mb-5 reveal">
+      <span class="section-tag" style="background:rgba(0,188,212,.1);color:var(--cyan)">🎉 जश्न · Celebrate</span>
+      <h2 class="section-title">होली कैसे मनाएं</h2>
+      <p class="section-title accent" style="font-size:1.5rem;margin-top:-.3rem">How to Celebrate Holi</p>
+    </div>
+    <div class="row g-5">
+      <div class="col-sm-6 col-lg-3 reveal mt-4" data-delay="1">
+        <div class="step-card" style="border-bottom-color:var(--orange)">
+          <div class="step-number">1</div>
+          <div class="step-icon">🔥</div>
+          <h5>होलिका दहन</h5>
+          <p class="hindi">Holika Dahan</p>
+          <p>एक दिन पहले रात को होलिका जलाई जाती है। The eve bonfire burns away negativity & evil.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal mt-4" data-delay="2">
+        <div class="step-card" style="border-bottom-color:var(--pink)">
+          <div class="step-number">2</div>
+          <div class="step-icon">🎨</div>
+          <h5>रंग खेलें</h5>
+          <p class="hindi">Play With Colors</p>
+          <p>गुलाल और रंगों से दोस्तों और परिवार के साथ होली खेलें। Smear gulal & drench friends in color.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal mt-4" data-delay="3">
+        <div class="step-card" style="border-bottom-color:var(--yellow)">
+          <div class="step-number">3</div>
+          <div class="step-icon">🍬</div>
+          <h5>मिठाई खाएं</h5>
+          <p class="hindi">Enjoy Sweets</p>
+          <p>गुझिया, मालपुआ और ठंडाई से होली को मीठा बनाएं। Gujiya, malpua & thandai are must-haves!</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal mt-4" data-delay="4">
+        <div class="step-card" style="border-bottom-color:var(--green)">
+          <div class="step-number">4</div>
+          <div class="step-icon">🎵</div>
+          <h5>नृत्य करें</h5>
+          <p class="hindi">Dance & Sing</p>
+          <p>ढोल-नगाड़े बजाएं, होली के गीत गाएं और थिरकें। Beat the dhol, sing folk songs & dance!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     HOLI FOOD / RECIPES
+══════════════════════════ -->
+<section id="food">
+  <div class="container py-5">
+    <div class="text-center mb-5 reveal">
+      <span class="section-tag" style="background:rgba(255,62,127,.1);color:var(--pink)">🍴 खाना · Food</span>
+      <h2 class="section-title">होली के <span class="accent">स्वाद</span></h2>
+      <p class="section-sub mx-auto">पारंपरिक व्यंजन जो होली को और मीठी बनाते हैं · Traditional delicacies that make Holi sweeter</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal" data-delay="1">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=500&q=80&auto=format&fit=crop" class="food-img" alt="Gujiya" />
+          <div class="food-body">
+            <h5>गुझिया · Gujiya</h5>
+            <p class="hindi">होली की पारंपरिक मिठाई</p>
+            <p>Crispy fried pastry filled with khoya & dry fruits. होली की सबसे लोकप्रिय मिठाई।</p>
+            <span class="food-tag" style="background:rgba(255,62,127,.1);color:var(--pink)">🩷 Traditional</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal" data-delay="2">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&q=80&auto=format&fit=crop" class="food-img" alt="Thandai" />
+          <div class="food-body">
+            <h5>ठंडाई · Thandai</h5>
+            <p class="hindi">ठंडी मसाला दूध</p>
+            <p>Chilled spiced milk with saffron, rose & dry fruits. होली की ठंडाई — the coolest drink!</p>
+            <span class="food-tag" style="background:rgba(0,188,212,.1);color:var(--cyan)">🩵 Refreshing</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal" data-delay="3">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1571167530149-c1105da4c2c0?w=500&q=80&auto=format&fit=crop" class="food-img" alt="Malpua" />
+          <div class="food-body">
+            <h5>मालपुआ · Malpua</h5>
+            <p class="hindi">मीठे पकोड़े</p>
+            <p>Sweet syrup-dipped pancakes — a festive delight! उत्सव का मीठा स्वाद।</p>
+            <span class="food-tag" style="background:rgba(255,214,0,.15);color:#b8860b)">💛 Festive</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     HISTORY TIMELINE
+══════════════════════════ -->
+<section id="history">
+  <div class="container py-5">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5 reveal from-right">
+        <img
+          src="https://images.unsplash.com/photo-1619994121345-b61cd610c5a6?w=560&q=85&auto=format&fit=crop"
+          alt="Holi History"
+          class="about-img"
+        />
+      </div>
+      <div class="col-lg-7 reveal from-left">
+        <span class="section-tag" style="background:rgba(170,0,255,.1);color:var(--purple)">📜 इतिहास · Timeline</span>
+        <h2 class="section-title mb-4">होली का इतिहास<br><span class="accent">History of Holi</span></h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--pink)"></div>
+            <h5>प्राचीन काल · Ancient Times</h5>
+            <div class="t-hindi">हिरण्यकश्यप और प्रह्लाद की कथा</div>
+            <p>The legend of Holika & Prahlad — a demon king's son protected by Lord Vishnu from evil. बुराई पर अच्छाई की जीत की कहानी।</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--orange)"></div>
+            <h5>राधा-कृष्ण काल · Radha Krishna Era</h5>
+            <div class="t-hindi">वृंदावन की होली — सबसे रंगीन</div>
+            <p>Krishna's playful colors with Radha in Vrindavan gave Holi its most joyful traditions. वृंदावन में लठमार होली।</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--yellow)"></div>
+            <h5>मध्यकाल · Medieval Period</h5>
+            <div class="t-hindi">मुग़ल काल में होली का जश्न</div>
+            <p>Mughal emperors embraced Holi; even Akbar, Jahangir & Aurangzeb celebrated it grandly. मुग़ल शासकों ने भी होली मनाई।</p>
+          </div>
+          <div class="timeline-item" style="padding-bottom:0">
+            <div class="timeline-dot" style="background:var(--green)"></div>
+            <h5>आधुनिक युग · Modern Era</h5>
+            <div class="t-hindi">विश्वभर में होली का त्योहार</div>
+            <p>Holi is now celebrated across 100+ countries, becoming a global symbol of joy, love & unity. 🌍 दुनियाभर में होली।</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     WISHES
+══════════════════════════ -->
+<section id="wishes">
+  <div class="container py-5">
+    <div class="text-center mb-5 reveal">
+      <span class="section-tag" style="background:rgba(255,62,127,.12);color:var(--pink)">💌 शुभकामनाएं · Wishes</span>
+      <h2 class="section-title">होली की <span class="accent">बधाइयाँ</span></h2>
+      <p class="section-sub mx-auto">प्यार भरी शुभकामनाएं अपनों के साथ बाँटें · Share heartfelt Holi greetings with loved ones</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal" data-delay="1">
+        <div class="wish-card" style="border-left-color:var(--pink)">
+          <div class="wish-emoji">🌸</div>
+          <p class="wish-text-hindi">आपकी ज़िंदगी रंगों से भरी रहे, हर दिन खुशियाँ लाए, होली मुबारक हो!</p>
+          <div class="wish-divider" style="background:linear-gradient(90deg,var(--pink),var(--yellow))"></div>
+          <p class="wish-text-eng">May your life be always filled with beautiful colors. Wishing you a very Happy Holi!</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" data-delay="2">
+        <div class="wish-card" style="border-left-color:var(--yellow)">
+          <div class="wish-emoji">🎨</div>
+          <p class="wish-text-hindi">बुरा न मानो होली है! रंगों के इस त्योहार में आपका जीवन सुखमय हो।</p>
+          <div class="wish-divider" style="background:linear-gradient(90deg,var(--yellow),var(--green))"></div>
+          <p class="wish-text-eng">Don't mind, it's Holi! May this festival of colors bring prosperity & peace to your life.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" data-delay="3">
+        <div class="wish-card" style="border-left-color:var(--green)">
+          <div class="wish-emoji">💛</div>
+          <p class="wish-text-hindi">रंग लाए प्यार, गुलाल लाए खुशी, ठंडाई लाए ताज़गी — होली मुबारक!</p>
+          <div class="wish-divider" style="background:linear-gradient(90deg,var(--green),var(--cyan))"></div>
+          <p class="wish-text-eng">Colors bring love, gulal brings joy, thandai brings freshness — Happy Holi to you!</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" data-delay="4">
+        <div class="wish-card" style="border-left-color:var(--cyan)">
+          <div class="wish-emoji">🌈</div>
+          <p class="wish-text-hindi">होली के रंगों की तरह आपका जीवन भी सात रंगों से सजा रहे।</p>
+          <div class="wish-divider" style="background:linear-gradient(90deg,var(--cyan),var(--purple))"></div>
+          <p class="wish-text-eng">Just like the colors of Holi, may your life be adorned with all seven colors of happiness.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" data-delay="5">
+        <div class="wish-card" style="border-left-color:var(--orange)">
+          <div class="wish-emoji">🎉</div>
+          <p class="wish-text-hindi">रंगों में रहो, मुस्कुराते रहो, आपको और आपके परिवार को होली की ढेर सारी शुभकामनाएं!</p>
+          <div class="wish-divider" style="background:linear-gradient(90deg,var(--orange),var(--pink))"></div>
+          <p class="wish-text-eng">Stay colorful, keep smiling — wishing you and your family lots of Holi love & blessings!</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" data-delay="6">
+        <div class="wish-card" style="border-left-color:var(--purple)">
+          <div class="wish-emoji">🕊️</div>
+          <p class="wish-text-hindi">होली का त्योहार सभी के जीवन में प्यार और भाईचारे का रंग भरे।</p>
+          <div class="wish-divider" style="background:linear-gradient(90deg,var(--purple),var(--pink))"></div>
+          <p class="wish-text-eng">May the festival of Holi fill everyone's life with colors of love, brotherhood & togetherness.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     GREETING CARD GENERATOR
+══════════════════════════ -->
+<section id="greeting">
+  <div class="container py-5">
+    <div class="text-center mb-5 reveal">
+      <span class="section-tag" style="background:rgba(255,109,0,.1);color:var(--orange)">🎴 कार्ड · Card</span>
+      <h2 class="section-title">होली कार्ड <span class="accent">बनाएं</span></h2>
+      <p class="section-sub mx-auto">अपना खुद का होली ग्रीटिंग कार्ड बनाएं और शेयर करें · Create & share your custom Holi greeting card</p>
+    </div>
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-5 reveal from-left">
+        <div style="background:white;border-radius:var(--radius);padding:2.5rem;box-shadow:var(--shadow-md);height:100%">
+          <h5 style="font-weight:700;margin-bottom:1.5rem">🖊️ अपना कार्ड बनाएं · Make Your Card</h5>
+
+          <div class="mb-3">
+            <label class="form-label fw-600" style="font-weight:600">किसके लिए? · For whom?</label>
+            <input type="text" id="greeting-name" class="form-control" placeholder="जैसे: Rahul, Priya, Family..." style="border-radius:12px;border:2px solid #f0f0f0;font-family:var(--font)" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-600" style="font-weight:600">संदेश · Message</label>
+            <input type="text" id="greeting-msg" class="form-control" placeholder="होली मुबारक हो! 🎨" style="border-radius:12px;border:2px solid #f0f0f0;font-family:var(--font)" value="होली मुबारक हो! 🎨" />
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-600" style="font-weight:600">थीम · Theme</label>
+            <select id="greeting-bg" class="form-select" style="border-radius:12px;border:2px solid #f0f0f0;font-family:var(--font)">
+              <option value="pink-orange">🩷🧡 Pink & Orange</option>
+              <option value="yellow-green">💛💚 Yellow & Green</option>
+              <option value="cyan-purple">🩵💜 Cyan & Purple</option>
+              <option value="rainbow">🌈 Rainbow</option>
+              <option value="sunset">🌅 Sunset</option>
+            </select>
+          </div>
+
+          <button onclick="triggerConfetti()" class="btn-holi-primary w-100" style="justify-content:center;border-radius:12px">
+            <i class="bi bi-share me-2"></i> शेयर करें · Share Card 🎉
+          </button>
+        </div>
+      </div>
+
+      <div class="col-lg-7 reveal from-right">
+        <div id="greeting-preview" class="greeting-preview" style="background:linear-gradient(135deg,#FF3E7F,#FF6D00)">
+          <div style="font-size:5rem;margin-bottom:1rem;filter:drop-shadow(0 4px 20px rgba(0,0,0,.2))">🎨</div>
+          <div class="greeting-text-preview">होली मुबारक हो! 🎨</div>
+          <div class="greeting-sub-preview">🎨 आपको रंगों की बधाई! Happy Holi!</div>
+          <div style="position:absolute;bottom:1.5rem;right:1.5rem;font-size:.75rem;color:rgba(255,255,255,.6);font-weight:600">Codix IT 🎨</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     MUSIC PLAYER
+══════════════════════════ -->
+<div class="music-bar">
+  <button class="music-toggle" id="music-toggle">▶</button>
+  <div>
+    <div class="music-info">Holi Ambience 🎵<span>होली संगीत · Click to play</span></div>
+  </div>
+  <div class="music-wave paused">
+    <div class="bar" style="height:4px"></div>
+    <div class="bar" style="height:10px"></div>
+    <div class="bar" style="height:6px"></div>
+    <div class="bar" style="height:14px"></div>
+    <div class="bar" style="height:8px"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     SCROLL TOP
+══════════════════════════ -->
+<button id="scrollTop" title="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<!-- ══════════════════════════
+     FOOTER
+══════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <!-- Brand -->
+      <div class="col-lg-4">
+        <div class="footer-logo">🎨 होली · Holi</div>
+        <p class="footer-desc">रंगों का त्योहार — खुशियाँ, प्यार और भाईचारे का उत्सव। The festival of colors celebrating love, joy & togetherness.</p>
+        <div>
+          <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <!-- Links -->
+      <div class="col-6 col-lg-2">
+        <p class="footer-heading">Pages</p>
+        <a href="#about" class="footer-link">About Holi</a>
+        <a href="#colors" class="footer-link">Colors</a>
+        <a href="#gallery" class="footer-link">Gallery</a>
+        <a href="#celebrate" class="footer-link">Celebrate</a>
+        <a href="#history" class="footer-link">History</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <p class="footer-heading">More</p>
+        <a href="#food" class="footer-link">Holi Food</a>
+        <a href="#wishes" class="footer-link">Wishes</a>
+        <a href="#greeting" class="footer-link">Make a Card</a>
+      </div>
+      <!-- Colors dots -->
+      <div class="col-lg-4">
+        <p class="footer-heading">रंगों का उत्सव · Festival</p>
+        <p style="font-size:.88rem;margin-bottom:1.5rem">
+          खुशियों से भरे इस त्योहार को अपनों के साथ मनाएं।<br>
+          Celebrate this joyful festival with loved ones!
+        </p>
+        <div class="color-dots">
+          <div class="cdot" style="background:var(--pink)"></div>
+          <div class="cdot" style="background:var(--yellow);animation-delay:.3s"></div>
+          <div class="cdot" style="background:var(--green);animation-delay:.6s"></div>
+          <div class="cdot" style="background:var(--cyan);animation-delay:.9s"></div>
+          <div class="cdot" style="background:var(--orange);animation-delay:1.2s"></div>
+          <div class="cdot" style="background:var(--purple);animation-delay:1.5s"></div>
+          <span style="font-size:.8rem;color:rgba(255,255,255,.4);margin-left:.5rem">होली के रंग</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom">
+      <div>
+        <p style="font-size:.85rem;color:rgba(255,255,255,.35);margin:0">
+          © 2025 होली Festival · All rights reserved · बुरा न मानो होली है! 🎨
+        </p>
+      </div>
+      <div class="devby">
+        Developed with 🎨 by <span>Codix IT</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="assets/js/script.js"></script>
+
+</body>
+</html>

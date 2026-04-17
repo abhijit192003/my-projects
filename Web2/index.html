@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- SEO Meta Tags -->
+  <title>Codix IT — Web, App & Software Development | Pune, India</title>
+  <meta name="description" content="Codix IT is a Pune-based technology company offering Web Development, App Development, Custom Software, and Internship programs for students and professionals."/>
+  <meta name="keywords" content="Codix IT, Web Development Pune, App Development, Software Company India, IT Internship, Custom Software"/>
+  <meta name="author" content="Codix IT"/>
+  <meta name="robots" content="index, follow"/>
+  <!-- Open Graph -->
+  <meta property="og:title" content="Codix IT — Future of Technology"/>
+  <meta property="og:description" content="Web, App & Software Development company based in Pune, India. Internship programs for students and professionals."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://codix-it.com"/>
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Codix IT"/>
+  <meta name="twitter:description" content="Next-gen tech solutions from Pune, India."/>
+  <!-- Poppins Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- AOS Animation -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════
+     PRELOADER
+═══════════════════════════════ -->
+<div id="preloader">
+  <div class="pre-inner">
+    <div class="pre-logo">CODIX<span>IT</span></div>
+    <div class="pre-dots"><span></span><span></span><span></span></div>
+    <div class="pre-bar-wrap"><div class="pre-bar-fill"></div></div>
+    <div class="pre-status" id="preStatus">Loading...</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     CUSTOM CURSOR
+═══════════════════════════════ -->
+<div class="c-dot" id="cDot"></div>
+<div class="c-ring" id="cRing"></div>
+
+<!-- ═══════════════════════════════
+     CANVAS BACKGROUND
+═══════════════════════════════ -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- ═══════════════════════════════
+     DARK MODE TOGGLE
+═══════════════════════════════ -->
+<button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+  <i class="fas fa-moon" id="themeIcon"></i>
+</button>
+
+<!-- ═══════════════════════════════
+     AI CHATBOT
+═══════════════════════════════ -->
+<div class="chatbot-widget" id="chatWidget">
+  <div class="cw-header">
+    <div class="cw-avatar"><i class="fas fa-robot"></i></div>
+    <div class="cw-info">
+      <div class="cw-name">Codix AI Assistant</div>
+      <div class="cw-status"><span class="cw-dot"></span>Online • AI-Powered</div>
+    </div>
+    <button class="cw-close" id="cwClose"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cw-body" id="cwBody">
+    <div class="cw-msg bot">
+      <div class="cw-bubble">👋 Hi! I'm the <strong>Codix IT AI</strong>. Ask me about our services, internships, team, pricing, or anything else!</div>
+    </div>
+  </div>
+  <div class="cw-quick" id="cwQuick">
+    <button onclick="quickAsk('What services do you offer?')">Services</button>
+    <button onclick="quickAsk('Tell me about internships')">Internships</button>
+    <button onclick="quickAsk('What is the pricing?')">Pricing</button>
+    <button onclick="quickAsk('How to contact you?')">Contact</button>
+  </div>
+  <div class="cw-input-row">
+    <input type="text" id="cwInput" placeholder="Ask me anything... (or press /)"/>
+    <button id="cwSend"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+<button class="chatbot-fab" id="chatFab">
+  <i class="fas fa-robot" id="fabIcon"></i>
+  <span class="fab-badge">AI</span>
+</button>
+
+<!-- ═══════════════════════════════
+     BACK TO TOP
+═══════════════════════════════ -->
+<button class="back-top" id="backTop" title="Back to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- ═══════════════════════════════
+     SCROLL PROGRESS BAR
+═══════════════════════════════ -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ═══════════════════════════════
+     NAVBAR
+═══════════════════════════════ -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#home">
+      <div class="nb-icon"><i class="fas fa-code"></i></div>
+      CODIX<span>IT</span>
+    </a>
+    <div class="d-flex align-items-center gap-2 d-lg-none">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <i class="fas fa-bars" style="color:var(--blue)"></i>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
+        <li class="nav-item"><a class="nav-link" href="#careers">Careers</a></li>
+        <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link nav-cta" href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════
+     SECTION 1: HERO
+═══════════════════════════════ -->
+<section id="home" class="hero-sec">
+  <div class="hero-shapes">
+    <div class="hs hs1"></div>
+    <div class="hs hs2"></div>
+    <div class="hs hs3"></div>
+  </div>
+  <div class="container hero-inner">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right" data-aos-duration="800">
+        <div class="hero-tag"><i class="fas fa-microchip me-2"></i>Pune's #1 Tech Partner</div>
+        <h1 class="hero-h1">We Build<br>
+          <span class="h1-grad" id="heroTyped">Digital Future</span><span class="typed-cur">|</span>
+        </h1>
+        <p class="hero-p">Codix IT delivers cutting-edge Web, App & Software solutions — and shapes tomorrow's talent through world-class internship programs.</p>
+        <div class="hero-btns">
+          <a href="#services" class="btn-blue">Explore Services <i class="fas fa-arrow-right ms-2"></i></a>
+          <a href="#contact" class="btn-ghost">Get a Free Quote</a>
+        </div>
+        <div class="hero-stack">
+          <span>Tech Stack:</span>
+          <div class="stack-pills">
+            <span>React</span><span>Flutter</span><span>Node.js</span><span>Python</span><span>AWS</span><span>AI/ML</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+        <div class="hero-orbit-wrap">
+          <div class="orbit-scene">
+            <div class="o-ring o-r1"><div class="o-dot"><i class="fab fa-react"></i></div></div>
+            <div class="o-ring o-r2"><div class="o-dot"><i class="fab fa-node-js"></i></div></div>
+            <div class="o-ring o-r3"><div class="o-dot"><i class="fab fa-python"></i></div></div>
+            <div class="o-ring o-r4"><div class="o-dot"><i class="fab fa-aws"></i></div></div>
+            <div class="o-center">
+              <i class="fas fa-code"></i>
+              <span>CODIX IT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-mouse"><div class="s-wheel"></div></div>
+    <span>Scroll Down</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     STATS STRIP
+═══════════════════════════════ -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="row g-3 text-center">
+      <div class="col-6 col-md-3"><div class="stat-n" data-count="150">0</div><div class="stat-l">Projects Delivered</div></div>
+      <div class="col-6 col-md-3"><div class="stat-n" data-count="80">0</div><div class="stat-l">Happy Clients</div></div>
+      <div class="col-6 col-md-3"><div class="stat-n" data-count="300">0</div><div class="stat-l">Interns Trained</div></div>
+      <div class="col-6 col-md-3"><div class="stat-n" data-count="5">0</div><div class="stat-l">Years Excellence</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     SECTION 2: SERVICES
+═══════════════════════════════ -->
+<section id="services" class="sec-pad">
+  <div class="container">
+    <div class="sec-head text-center" data-aos="fade-up">
+      <span class="sec-tag">// What We Do</span>
+      <h2 class="sec-title">Our <span>Services</span></h2>
+      <p class="sec-sub">End-to-end digital solutions crafted with precision and the latest technologies.</p>
+    </div>
+    <div class="row g-4 mt-2">
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+        <div class="svc-card" data-tilt>
+          <div class="svc-icon-wrap"><i class="fas fa-globe"></i></div>
+          <span class="svc-no">01</span>
+          <h4>Web Development</h4>
+          <p>Responsive, high-performance websites & web apps built for growth and scale.</p>
+          <div class="svc-pills"><span>React</span><span>Next.js</span><span>Node</span></div>
+          <div class="svc-arr"><i class="fas fa-arrow-right"></i></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+        <div class="svc-card" data-tilt>
+          <div class="svc-icon-wrap"><i class="fas fa-mobile-alt"></i></div>
+          <span class="svc-no">02</span>
+          <h4>App Development</h4>
+          <p>Native and cross-platform iOS & Android apps with stunning UX and top performance.</p>
+          <div class="svc-pills"><span>Flutter</span><span>React Native</span></div>
+          <div class="svc-arr"><i class="fas fa-arrow-right"></i></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="svc-card" data-tilt>
+          <div class="svc-icon-wrap"><i class="fas fa-laptop-code"></i></div>
+          <span class="svc-no">03</span>
+          <h4>Software Development</h4>
+          <p>Enterprise-grade software that solves complex business problems efficiently.</p>
+          <div class="svc-pills"><span>Python</span><span>Java</span><span>.NET</span></div>
+          <div class="svc-arr"><i class="fas fa-arrow-right"></i></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+        <div class="svc-card" data-tilt>
+          <div class="svc-icon-wrap"><i class="fas fa-cogs"></i></div>
+          <span class="svc-no">04</span>
+          <h4>Custom Software</h4>
+          <p>Bespoke solutions engineered precisely to your business workflow and requirements.</p>
+          <div class="svc-pills"><span>Cloud</span><span>API</span><span>AI/ML</span></div>
+          <div class="svc-arr"><i class="fas fa-arrow-right"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     SECTION 3: PROJECTS
+═══════════════════════════════ -->
+<section id="projects" class="sec-pad sec-alt">
+  <div class="container">
+    <div class="sec-head text-center" data-aos="fade-up">
+      <span class="sec-tag">// Our Work</span>
+      <h2 class="sec-title">Featured <span>Projects</span></h2>
+      <p class="sec-sub">Transformative digital products we've built for clients across industries.</p>
+    </div>
+    <div class="proj-filters text-center mt-4 mb-5" data-aos="fade-up" data-aos-delay="100">
+      <button class="pf-btn active" data-filter="all">All</button>
+      <button class="pf-btn" data-filter="web">Web</button>
+      <button class="pf-btn" data-filter="app">App</button>
+      <button class="pf-btn" data-filter="software">Software</button>
+    </div>
+    <div class="row g-4" id="projGrid">
+      <div class="col-md-6 col-lg-4 pi" data-cat="web" data-aos="fade-up">
+        <div class="proj-card">
+          <div class="pc-vis pv1"><i class="fas fa-chart-line"></i><div class="pc-ov">View Case Study <i class="fas fa-arrow-right ms-1"></i></div></div>
+          <div class="pc-info"><span class="pc-badge web-b">Web App</span><h5>FinTrack Dashboard</h5><p>Real-time financial analytics with AI-powered insights for enterprise teams.</p></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 pi" data-cat="app" data-aos="fade-up" data-aos-delay="100">
+        <div class="proj-card">
+          <div class="pc-vis pv2"><i class="fas fa-shopping-cart"></i><div class="pc-ov">View Case Study <i class="fas fa-arrow-right ms-1"></i></div></div>
+          <div class="pc-info"><span class="pc-badge app-b">Mobile App</span><h5>ShopX Commerce</h5><p>E-commerce app with AR product preview — 50K+ monthly active users.</p></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 pi" data-cat="software" data-aos="fade-up" data-aos-delay="200">
+        <div class="proj-card">
+          <div class="pc-vis pv3"><i class="fas fa-hospital-alt"></i><div class="pc-ov">View Case Study <i class="fas fa-arrow-right ms-1"></i></div></div>
+          <div class="pc-info"><span class="pc-badge soft-b">Software</span><h5>MediCore ERP</h5><p>Hospital management system — patient records, billing & appointments.</p></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 pi" data-cat="web" data-aos="fade-up">
+        <div class="proj-card">
+          <div class="pc-vis pv4"><i class="fas fa-graduation-cap"></i><div class="pc-ov">View Case Study <i class="fas fa-arrow-right ms-1"></i></div></div>
+          <div class="pc-info"><span class="pc-badge web-b">Web App</span><h5>EduPortal LMS</h5><p>Learning management system with live classes, AI quiz generator & progress tracker.</p></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 pi" data-cat="app" data-aos="fade-up" data-aos-delay="100">
+        <div class="proj-card">
+          <div class="pc-vis pv5"><i class="fas fa-truck"></i><div class="pc-ov">View Case Study <i class="fas fa-arrow-right ms-1"></i></div></div>
+          <div class="pc-info"><span class="pc-badge app-b">Mobile App</span><h5>LogiTrack GPS</h5><p>Fleet management & real-time logistics tracking for supply chain efficiency.</p></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 pi" data-cat="software" data-aos="fade-up" data-aos-delay="200">
+        <div class="proj-card">
+          <div class="pc-vis pv6"><i class="fas fa-robot"></i><div class="pc-ov">View Case Study <i class="fas fa-arrow-right ms-1"></i></div></div>
+          <div class="pc-info"><span class="pc-badge soft-b">AI Software</span><h5>AutoBot CRM</h5><p>AI-powered CRM with predictive scoring, smart automation & pipeline insights.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     SECTION 4: TEAM
+═══════════════════════════════ -->
+<section id="team" class="sec-pad">
+  <div class="container">
+    <div class="sec-head text-center" data-aos="fade-up">
+      <span class="sec-tag">// The People</span>
+      <h2 class="sec-title">Meet Our <span>Team</span></h2>
+      <p class="sec-sub">Passionate engineers, designers, and innovators building the future of technology.</p>
+    </div>
+    <div class="row g-4 mt-2">
+      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+        <div class="team-card">
+          <div class="team-avatar ta1"><span>RK</span></div>
+          <div class="team-info">
+            <h5>Rahul Kumar</h5>
+            <div class="team-role">CEO & Founder</div>
+            <p>10+ years in tech. Visionary leader building Codix IT's mission from the ground up.</p>
+            <div class="team-socials">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+        <div class="team-card">
+          <div class="team-avatar ta2"><span>PS</span></div>
+          <div class="team-info">
+            <h5>Priya Sharma</h5>
+            <div class="team-role">CTO</div>
+            <p>Full-stack architect with deep expertise in cloud-native systems and AI integration.</p>
+            <div class="team-socials">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="team-card">
+          <div class="team-avatar ta3"><span>AM</span></div>
+          <div class="team-info">
+            <h5>Amit Mehta</h5>
+            <div class="team-role">Lead Designer</div>
+            <p>UX/UI specialist crafting digital experiences that users love and businesses trust.</p>
+            <div class="team-socials">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-dribbble"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+        <div class="team-card">
+          <div class="team-avatar ta4"><span>NP</span></div>
+          <div class="team-info">
+            <h5>Neha Patil</h5>
+            <div class="team-role">AI / ML Engineer</div>
+            <p>Machine learning expert building intelligent features that make products smarter.</p>
+            <div class="team-socials">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     SECTION 5: CAREERS / INTERNSHIPS
+═══════════════════════════════ -->
+<section id="careers" class="sec-pad sec-alt">
+  <div class="container">
+    <div class="sec-head text-center" data-aos="fade-up">
+      <span class="sec-tag">// Join Us</span>
+      <h2 class="sec-title">Internships & <span>Careers</span></h2>
+      <p class="sec-sub">Whether you're a student or a professional — we have a program to grow your career.</p>
+    </div>
+    <div class="row g-4 mt-2">
+      <div class="col-md-6" data-aos="fade-right">
+        <div class="intern-card ic-student">
+          <div class="ic-top">
+            <div class="ic-ico ici-s"><i class="fas fa-graduation-cap"></i></div>
+            <div><h4>Student Internship</h4><small>For freshers & college students</small></div>
+          </div>
+          <ul class="ic-list">
+            <li><i class="fas fa-check-circle"></i> Hands-on live project experience</li>
+            <li><i class="fas fa-check-circle"></i> Certificate of Completion</li>
+            <li><i class="fas fa-check-circle"></i> Mentorship from senior engineers</li>
+            <li><i class="fas fa-check-circle"></i> Stipend-based programs available</li>
+            <li><i class="fas fa-check-circle"></i> Pre-placement opportunities</li>
+          </ul>
+          <!-- Internship Application Form -->
+          <div class="intern-form mt-4">
+            <h6 class="if-title"><i class="fas fa-file-upload me-2"></i>Quick Apply</h6>
+            <div class="row g-2">
+              <div class="col-6"><input type="text" class="if-input" placeholder="Your Name"/></div>
+              <div class="col-6"><input type="email" class="if-input" placeholder="Email"/></div>
+              <div class="col-6">
+                <select class="if-input">
+                  <option disabled selected>Select Domain</option>
+                  <option>Web Development</option>
+                  <option>App Development</option>
+                  <option>AI / ML</option>
+                  <option>UI/UX Design</option>
+                  <option>Backend Dev</option>
+                </select>
+              </div>
+              <div class="col-6"><input type="text" class="if-input" placeholder="College Name"/></div>
+              <div class="col-12">
+                <label class="file-upload-label">
+                  <i class="fas fa-upload me-2"></i><span id="fileLabel">Upload Resume (PDF)</span>
+                  <input type="file" accept=".pdf" id="resumeFile" style="display:none" onchange="updateFileLabel(this)"/>
+                </label>
+              </div>
+              <div class="col-12">
+                <button class="btn-blue w-100" onclick="submitInternApp(this)">Submit Application <i class="fas fa-paper-plane ms-2"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6" data-aos="fade-left">
+        <div class="intern-card ic-corp">
+          <div class="ic-top">
+            <div class="ic-ico ici-c"><i class="fas fa-briefcase"></i></div>
+            <div><h4>Corporate Training</h4><small>For professionals & teams</small></div>
+          </div>
+          <ul class="ic-list">
+            <li><i class="fas fa-check-circle"></i> Custom curriculum design</li>
+            <li><i class="fas fa-check-circle"></i> Team-based workshops</li>
+            <li><i class="fas fa-check-circle"></i> Industry certifications</li>
+            <li><i class="fas fa-check-circle"></i> On-site & remote options</li>
+            <li><i class="fas fa-check-circle"></i> Post-training support</li>
+          </ul>
+          <!-- Quote Calculator -->
+          <div class="quote-calc mt-4">
+            <h6 class="if-title"><i class="fas fa-calculator me-2"></i>Training Cost Estimator</h6>
+            <div class="row g-2">
+              <div class="col-6">
+                <select class="if-input" id="qcDomain" onchange="calcQuote()">
+                  <option disabled selected>Select Domain</option>
+                  <option value="15000">Web Development</option>
+                  <option value="18000">App Development</option>
+                  <option value="20000">AI / ML</option>
+                  <option value="12000">UI/UX Design</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <select class="if-input" id="qcTeam" onchange="calcQuote()">
+                  <option disabled selected>Team Size</option>
+                  <option value="1">1–5 people</option>
+                  <option value="1.5">6–15 people</option>
+                  <option value="2">16–30 people</option>
+                  <option value="3">30+ people</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <div class="quote-result" id="quoteResult">
+                  <i class="fas fa-info-circle me-2"></i>Select domain & team size to get an estimate
+                </div>
+              </div>
+              <div class="col-12">
+                <a href="#contact" class="btn-ghost w-100 text-center d-block">Enquire for Custom Quote <i class="fas fa-arrow-right ms-2"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Open Positions -->
+    <h3 class="sec-title text-center mt-5 mb-4" style="font-size:1.6rem" data-aos="fade-up">Open <span>Positions</span></h3>
+    <div class="row g-3" data-aos="fade-up" data-aos-delay="100">
+      <div class="col-md-6"><div class="job-row"><div class="jr-left"><div class="jr-ico"><i class="fas fa-code"></i></div><div><div class="jr-t">Full Stack Developer</div><div class="jr-s">React · Node.js · MongoDB</div></div></div><div class="jr-right"><span class="jb full">Full-time</span><a href="#contact" class="ja">Apply →</a></div></div></div>
+      <div class="col-md-6"><div class="job-row"><div class="jr-left"><div class="jr-ico"><i class="fas fa-mobile-alt"></i></div><div><div class="jr-t">Mobile App Developer</div><div class="jr-s">Flutter · Dart · Firebase</div></div></div><div class="jr-right"><span class="jb full">Full-time</span><a href="#contact" class="ja">Apply →</a></div></div></div>
+      <div class="col-md-6"><div class="job-row"><div class="jr-left"><div class="jr-ico"><i class="fas fa-paint-brush"></i></div><div><div class="jr-t">UI/UX Designer</div><div class="jr-s">Figma · Adobe XD · Framer</div></div></div><div class="jr-right"><span class="jb part">Part-time</span><a href="#contact" class="ja">Apply →</a></div></div></div>
+      <div class="col-md-6"><div class="job-row"><div class="jr-left"><div class="jr-ico"><i class="fas fa-brain"></i></div><div><div class="jr-t">AI / ML Engineer</div><div class="jr-s">Python · TensorFlow · FastAPI</div></div></div><div class="jr-right"><span class="jb full">Full-time</span><a href="#contact" class="ja">Apply →</a></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     SECTION 6: BLOG
+═══════════════════════════════ -->
+<section id="blog" class="sec-pad">
+  <div class="container">
+    <div class="sec-head text-center" data-aos="fade-up">
+      <span class="sec-tag">// Knowledge Hub</span>
+      <h2 class="sec-title">Our <span>Blog</span></h2>
+      <p class="sec-sub">Expert insights, tech trends, and development tips from the Codix IT team.</p>
+    </div>
+    <div class="row g-4 mt-2">
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="blog-card">
+          <div class="bc-img bi1"><div class="bc-cat">Web Dev</div></div>
+          <div class="bc-body">
+            <div class="bc-meta"><span><i class="fas fa-calendar me-1"></i>Jan 15, 2025</span><span><i class="fas fa-clock me-1"></i>5 min read</span></div>
+            <h5>Top 10 Web Development Trends in 2025</h5>
+            <p>From AI-driven interfaces to edge computing — here are the trends reshaping the web.</p>
+            <a href="#" class="bc-link">Read More <i class="fas fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="blog-card">
+          <div class="bc-img bi2"><div class="bc-cat">Mobile</div></div>
+          <div class="bc-body">
+            <div class="bc-meta"><span><i class="fas fa-calendar me-1"></i>Feb 2, 2025</span><span><i class="fas fa-clock me-1"></i>7 min read</span></div>
+            <h5>Flutter vs React Native in 2025 — Which to Choose?</h5>
+            <p>A deep dive into performance, community, and use-cases to help you decide.</p>
+            <a href="#" class="bc-link">Read More <i class="fas fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="blog-card">
+          <div class="bc-img bi3"><div class="bc-cat">AI / ML</div></div>
+          <div class="bc-body">
+            <div class="bc-meta"><span><i class="fas fa-calendar me-1"></i>Feb 20, 2025</span><span><i class="fas fa-clock me-1"></i>6 min read</span></div>
+            <h5>How AI is Changing Software Development Forever</h5>
+            <p>From code generation to automated testing — AI is revolutionizing how we build software.</p>
+            <a href="#" class="bc-link">Read More <i class="fas fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Newsletter -->
+    <div class="newsletter-box mt-5" data-aos="fade-up">
+      <div class="row align-items-center g-3">
+        <div class="col-md-6">
+          <h5>📬 Subscribe to Our Newsletter</h5>
+          <p>Get the latest tech articles, internship batch announcements & company updates.</p>
+        </div>
+        <div class="col-md-6">
+          <div class="nl-form">
+            <input type="email" id="nlEmail" placeholder="Enter your email address"/>
+            <button onclick="subscribeNL(this)">Subscribe <i class="fas fa-paper-plane ms-1"></i></button>
+          </div>
+          <div class="nl-feedback" id="nlFeedback"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     SECTION 7: ABOUT
+═══════════════════════════════ -->
+<section id="about" class="sec-pad sec-alt">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="about-vis">
+          <div class="av-card">
+            <i class="fas fa-rocket"></i>
+            <span>Codix IT</span>
+            <small>Est. 2020 • Pune, India</small>
+          </div>
+          <div class="av-ring r1"></div>
+          <div class="av-ring r2"></div>
+          <div class="av-badge b1"><i class="fas fa-check me-1"></i>150+ Projects</div>
+          <div class="av-badge b2"><i class="fas fa-star me-1"></i>5★ Rated</div>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <span class="sec-tag">// Who We Are</span>
+        <h2 class="sec-title">About <span>Codix IT</span></h2>
+        <p class="about-p">Codix IT is a technology company driven by innovation and a passion for solving real-world problems through software. Founded by engineers and visionaries in Pune, we've grown into a trusted partner for startups, SMEs, and enterprises.</p>
+        <p class="about-p">Beyond development, we believe in building people. Our internship and corporate training programs have empowered hundreds of students and professionals with industry-ready tech skills.</p>
+        <div class="about-feats">
+          <div class="af-item" data-aos="fade-left" data-aos-delay="0"><div class="af-ico"><i class="fas fa-rocket"></i></div><div><strong>Agile Delivery</strong><br><small>Fast sprints, on-time delivery every time</small></div></div>
+          <div class="af-item" data-aos="fade-left" data-aos-delay="100"><div class="af-ico"><i class="fas fa-shield-alt"></i></div><div><strong>Secure by Design</strong><br><small>Security-first approach in every project</small></div></div>
+          <div class="af-item" data-aos="fade-left" data-aos-delay="200"><div class="af-ico"><i class="fas fa-headset"></i></div><div><strong>24/7 Support</strong><br><small>Always available for our clients</small></div></div>
+        </div>
+        <a href="#contact" class="btn-blue mt-4">Work With Us <i class="fas fa-arrow-right ms-2"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     SECTION 8: TESTIMONIALS
+═══════════════════════════════ -->
+<section class="sec-pad">
+  <div class="container">
+    <div class="sec-head text-center" data-aos="fade-up">
+      <span class="sec-tag">// Client Words</span>
+      <h2 class="sec-title">What Clients <span>Say</span></h2>
+    </div>
+    <div class="row g-4 mt-2">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="testi-card">
+          <div class="tc-stars">★★★★★</div>
+          <p>"Codix IT transformed our business with a flawless web application. Delivery was on-time and quality was beyond expectations."</p>
+          <div class="tc-author"><div class="tc-av">RK</div><div><strong>Rahul Kumar</strong><small>CEO, StartNow India</small></div></div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="testi-card tc-feat">
+          <div class="tc-stars">★★★★★</div>
+          <p>"The internship at Codix IT gave me skills no college could teach. I landed my dream job within a month of completing the program!"</p>
+          <div class="tc-author"><div class="tc-av">PS</div><div><strong>Priya Singh</strong><small>Software Engineer, TCS</small></div></div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="testi-card">
+          <div class="tc-stars">★★★★★</div>
+          <p>"Their custom CRM automated our entire sales pipeline. ROI was visible within the first 3 months. Highly recommended!"</p>
+          <div class="tc-author"><div class="tc-av">AM</div><div><strong>Amit Mehta</strong><small>Founder, GrowthBox</small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     SECTION 9: FAQ
+═══════════════════════════════ -->
+<section id="faq" class="sec-pad sec-alt">
+  <div class="container">
+    <div class="sec-head text-center" data-aos="fade-up">
+      <span class="sec-tag">// Common Questions</span>
+      <h2 class="sec-title">Frequently Asked <span>Questions</span></h2>
+      <p class="sec-sub">Everything you need to know about working with Codix IT.</p>
+    </div>
+    <div class="row justify-content-center mt-4">
+      <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
+        <div class="faq-wrap">
+          <div class="faq-item active">
+            <div class="faq-q" onclick="toggleFaq(this)"><span>How long does a typical project take?</span><i class="fas fa-plus faq-ico"></i></div>
+            <div class="faq-a"><p>Project timelines vary based on complexity. A basic website takes 2–3 weeks, a standard web/app project takes 6–12 weeks, and enterprise software can take 3–6 months. We follow agile sprints so you see progress every 2 weeks.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)"><span>What are your pricing models?</span><i class="fas fa-plus faq-ico"></i></div>
+            <div class="faq-a"><p>We offer three flexible models: <strong>Fixed Price</strong> (ideal for well-defined projects), <strong>Time & Material</strong> (ideal for evolving requirements), and <strong>Dedicated Team</strong> (ideal for long-term partnerships). Contact us for a custom quote.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)"><span>Do you provide support after project delivery?</span><i class="fas fa-plus faq-ico"></i></div>
+            <div class="faq-a"><p>Yes! We offer a free 30-day bug-fix warranty post-delivery. After that, we have affordable Annual Maintenance Contracts (AMC) that include updates, security patches, and priority support.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)"><span>Who can apply for the student internship?</span><i class="fas fa-plus faq-ico"></i></div>
+            <div class="faq-a"><p>Any student from 2nd year onwards pursuing B.E., B.Tech, BCA, MCA, or related fields can apply. We accept students in Web Development, App Development, AI/ML, and UI/UX Design tracks.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)"><span>Is the internship remote or on-site?</span><i class="fas fa-plus faq-ico"></i></div>
+            <div class="faq-a"><p>We offer both options. Our remote internship is 100% online with daily standups and weekly reviews. On-site internships are available at our Pune office. Both programs are equally rigorous and valued.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)"><span>What technologies do you work with?</span><i class="fas fa-plus faq-ico"></i></div>
+            <div class="faq-a"><p>Our tech stack includes React, Next.js, Node.js, Python, Flutter, React Native, Java, .NET, PostgreSQL, MongoDB, AWS, Google Cloud, Docker, Kubernetes, TensorFlow, and more. We choose the right tool for each project.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     SECTION 10: CONTACT + QUOTE ESTIMATOR
+═══════════════════════════════ -->
+<section id="contact" class="sec-pad">
+  <div class="container">
+    <div class="sec-head text-center" data-aos="fade-up">
+      <span class="sec-tag">// Get In Touch</span>
+      <h2 class="sec-title">Contact <span>Us</span></h2>
+      <p class="sec-sub">Ready to start your project or apply for an internship? Let's talk!</p>
+    </div>
+    <div class="row g-5 mt-1">
+      <div class="col-lg-4" data-aos="fade-right">
+        <div class="ci-block">
+          <div class="ci-row"><div class="ci-ico"><i class="fas fa-map-marker-alt"></i></div><div><h6>Location</h6><p>Tech Hub, Baner, Pune, Maharashtra, India</p></div></div>
+          <div class="ci-row"><div class="ci-ico"><i class="fas fa-envelope"></i></div><div><h6>Email</h6><p>hello@codix-it.com</p></div></div>
+          <div class="ci-row"><div class="ci-ico"><i class="fas fa-phone-alt"></i></div><div><h6>Phone</h6><p>+91 98765 43210</p></div></div>
+          <div class="ci-row"><div class="ci-ico"><i class="fas fa-clock"></i></div><div><h6>Working Hours</h6><p>Mon–Sat: 9 AM – 7 PM IST</p></div></div>
+          <div class="soc-row mt-3">
+            <a href="#" class="soc-a"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="soc-a"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="soc-a"><i class="fab fa-github"></i></a>
+            <a href="#" class="soc-a"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <!-- AI Project Cost Estimator -->
+        <div class="cost-estimator mt-4" data-aos="fade-up">
+          <h6 class="ce-title"><i class="fas fa-magic me-2"></i>AI Project Cost Estimator</h6>
+          <div class="row g-2">
+            <div class="col-12">
+              <select class="if-input" id="ceType" onchange="estimateCost()">
+                <option disabled selected>Project Type</option>
+                <option value="website">Simple Website</option>
+                <option value="webapp">Web Application</option>
+                <option value="mobileapp">Mobile App</option>
+                <option value="erp">ERP / Enterprise</option>
+                <option value="custom">Custom Software</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <select class="if-input" id="ceSize" onchange="estimateCost()">
+                <option disabled selected>Project Size</option>
+                <option value="small">Small (1–4 weeks)</option>
+                <option value="medium">Medium (1–3 months)</option>
+                <option value="large">Large (3–6 months)</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <div class="ce-result" id="ceResult">
+                <i class="fas fa-robot me-2"></i>Select options to get an AI estimate
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-8" data-aos="fade-left">
+        <div class="cf-wrap">
+          <form id="contactForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6"><div class="fg"><label>Full Name *</label><input type="text" id="cfName" placeholder="Your full name"/></div></div>
+              <div class="col-md-6"><div class="fg"><label>Email Address *</label><input type="email" id="cfEmail" placeholder="your@email.com"/></div></div>
+              <div class="col-md-6"><div class="fg"><label>Phone Number</label><input type="tel" id="cfPhone" placeholder="+91 XXXXX XXXXX"/></div></div>
+              <div class="col-md-6"><div class="fg"><label>Select Service</label>
+                <select id="cfService">
+                  <option disabled selected>Choose service</option>
+                  <option>Web Development</option>
+                  <option>App Development</option>
+                  <option>Software Development</option>
+                  <option>Custom Software</option>
+                  <option>Student Internship</option>
+                  <option>Corporate Training</option>
+                </select>
+              </div></div>
+              <div class="col-12"><div class="fg"><label>Subject</label><input type="text" id="cfSubject" placeholder="Brief subject of your enquiry"/></div></div>
+              <div class="col-12"><div class="fg"><label>Message *</label><textarea id="cfMessage" rows="5" placeholder="Tell us about your project or requirement..."></textarea></div></div>
+              <div class="col-12">
+                <button type="button" class="btn-ai-improve" id="aiImprove">
+                  <i class="fas fa-magic me-2"></i>AI: Improve My Message
+                </button>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-blue w-100" id="cfSubmit" style="justify-content:center;padding:14px;">
+                  <i class="fas fa-paper-plane me-2"></i>Send Message
+                </button>
+              </div>
+              <div class="col-12"><div class="cf-feedback" id="cfFeedback"></div></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     FOOTER
+═══════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="ft-brand">CODIX<span>IT</span></div>
+        <p class="ft-desc">Building tomorrow's technology today. Your trusted partner for digital transformation and tech talent development in India.</p>
+        <div class="soc-row mt-3">
+          <a href="#" class="soc-a"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="soc-a"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="soc-a"><i class="fab fa-github"></i></a>
+          <a href="#" class="soc-a"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="soc-a"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-2 offset-lg-1">
+        <div class="ft-head">Services</div>
+        <ul class="ft-links"><li><a href="#services">Web Development</a></li><li><a href="#services">App Development</a></li><li><a href="#services">Software Dev</a></li><li><a href="#services">Custom Software</a></li></ul>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <div class="ft-head">Company</div>
+        <ul class="ft-links"><li><a href="#home">Home</a></li><li><a href="#projects">Projects</a></li><li><a href="#team">Team</a></li><li><a href="#about">About Us</a></li><li><a href="#blog">Blog</a></li></ul>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="ft-head">Programs</div>
+        <ul class="ft-links"><li><a href="#careers">Student Internship</a></li><li><a href="#careers">Corporate Training</a></li><li><a href="#careers">Open Positions</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2025 Codix IT Technologies. All rights reserved.</span>
+      <span class="ft-mono">Designed & Built with <span style="color:#e74c3c">♥</span> in Pune, India</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- AOS JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<!-- Custom JS -->
+<script src="script.js"></script>
+</body>
+</html>
